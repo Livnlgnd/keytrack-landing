@@ -32,6 +32,54 @@
     <meta name="color-scheme" content="light" />
     <style>html{color-scheme:light}</style>
     <link rel="stylesheet" href="assets/tailwind.css" />
+    <style>
+      .install-layout { display: grid; gap: 24px; margin-top: 40px; }
+      .install-cards { display: grid; gap: 16px; grid-auto-rows: 1fr; }
+      .install-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+      .install-card--stack { justify-content: space-between; }
+      .install-card-row { display: flex; align-items: center; gap: 16px; }
+      .install-card-qr {
+        width: 112px;
+        flex-shrink: 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        background: #fff;
+        padding: 8px;
+      }
+      .install-steps {
+        display: grid;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 22px;
+      }
+      .install-demo {
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        background: #020617;
+        color: #fff;
+        padding: 20px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+      .install-demo-media { max-width: 300px; margin: 16px auto 0; }
+      @media (min-width: 640px) {
+        .install-card { padding: 24px; }
+        .install-demo { padding: 24px; }
+      }
+      @media (min-width: 1024px) {
+        .install-layout { grid-template-columns: minmax(0, 1fr) 320px; }
+        .install-demo-media { max-width: 260px; }
+      }
+    </style>
       <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
@@ -77,21 +125,55 @@
       </div>
       <p class="mt-3 text-xs text-slate-500">On iPhone or iPad, use the App Store button above. On Android or desktop, the web app opens full-screen.</p>
 
-      <section id="demo" class="mt-10 rounded-3xl border border-slate-200 bg-slate-950 p-6 text-white shadow-xl sm:p-8">
-        <div class="grid items-center gap-8 sm:grid-cols-2">
-          <div>
-            <p class="text-xs font-black uppercase tracking-[0.2em] text-emerald-300">See it in action</p>
-            <h2 class="mt-2 text-2xl font-black tracking-tight sm:text-3xl">From QR scan to signed in</h2>
-            <p class="mt-3 text-sm leading-6 text-slate-300">
-              Watch the real phone app open, scan the desktop pairing QR, sync the workspace, and unlock with a PIN.
-            </p>
-            <ul class="mt-4 space-y-2 text-sm text-slate-300">
-              <li class="flex gap-2"><span class="font-bold text-emerald-300">1.</span> Open the app</li>
-              <li class="flex gap-2"><span class="font-bold text-emerald-300">2.</span> Scan the desktop QR</li>
-              <li class="flex gap-2"><span class="font-bold text-emerald-300">3.</span> Sync the workspace and sign in</li>
-            </ul>
-          </div>
-          <div class="mx-auto w-full" style="max-width: 300px">
+      <div class="install-layout">
+        <div class="install-cards">
+          <section class="install-card">
+            <div class="install-card-row">
+              <img
+                src="assets/keyaudit-pro-app-store-qr.png"
+                width="720"
+                height="720"
+                alt="Scan to download KeyAudit Pro from the App Store"
+                class="install-card-qr"
+              />
+              <div>
+                <h2 class="text-lg font-black text-emerald-700">iPhone &amp; iPad</h2>
+                <p class="mt-2 text-xs leading-5 text-slate-500">
+                  Scan with the Camera app on iPhone or iPad, or
+                  <a href="https://apps.apple.com/us/app/keyaudit-pro/id6829339296" class="font-bold text-emerald-700 underline underline-offset-2">open the App Store</a>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="install-card install-card--stack">
+            <h2 class="text-lg font-black text-emerald-700">Android</h2>
+            <div class="install-steps">
+              <p><span class="font-bold text-slate-900">1.</span> Open the web app in Chrome.</p>
+              <p><span class="font-bold text-slate-900">2.</span> Tap the menu (&#8942;).</p>
+              <p><span class="font-bold text-slate-900">3.</span> Tap <span class="font-bold text-slate-900">Install app</span> or <span class="font-bold text-slate-900">Add to Home screen</span>.</p>
+            </div>
+            <p class="mt-2 text-xs leading-5 text-slate-500">You can also tap the install banner inside the app.</p>
+          </section>
+
+          <section class="install-card install-card--stack">
+            <h2 class="text-lg font-black text-emerald-700">Desktop browsers</h2>
+            <div class="install-steps">
+              <p><span class="font-bold text-slate-900">1.</span> Open the web app in Chrome or Edge.</p>
+              <p><span class="font-bold text-slate-900">2.</span> Click the install icon in the address bar.</p>
+              <p><span class="font-bold text-slate-900">3.</span> Confirm to install.</p>
+            </div>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Prefer a full desktop install? <a href="index.html#pricing" class="font-bold text-emerald-700 underline underline-offset-2">Download the Windows/macOS app</a>.</p>
+          </section>
+        </div>
+
+        <section id="demo" class="install-demo">
+          <p class="text-xs font-black uppercase tracking-[0.2em] text-emerald-300">See it in action</p>
+          <h2 class="mt-2 text-xl font-black tracking-tight">From QR scan to signed in</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-300">
+            Watch the real phone app open, scan the desktop pairing QR, sync the workspace, and unlock with a PIN.
+          </p>
+          <div class="install-demo-media">
             <div class="relative" data-demo-player>
               <video data-demo-video class="block h-auto w-full rounded-2xl border border-white/10 bg-black shadow-2xl" playsinline preload="metadata" poster="assets/keyaudit-pro-mobile-pairing-poster-v2.jpg" aria-label="KeyAudit Pro mobile pairing demo">
                 <source src="assets/keyaudit-pro-mobile-pairing-demo-v2.mp4" type="video/mp4" />
@@ -103,47 +185,8 @@
                 </span>
               </button>
             </div>
-            <p class="mt-3 text-center text-xs font-semibold text-slate-400">27 seconds</p>
+            <p class="mt-2 text-center text-xs font-semibold text-slate-400">27 seconds</p>
           </div>
-        </div>
-      </section>
-
-      <div class="mt-10 grid gap-4 sm:grid-cols-3">
-        <section class="rounded-3xl border border-slate-200 bg-white shadow-sm p-6">
-          <h2 class="flex items-center gap-2 text-lg font-black text-slate-900">
-            <span class="text-emerald-700">iPhone &amp; iPad</span>
-          </h2>
-          <img
-            src="assets/keyaudit-pro-app-store-qr.png"
-            width="720"
-            height="720"
-            alt="Scan to download KeyAudit Pro from the App Store"
-            class="mx-auto mt-4 w-56 rounded-2xl border border-slate-200 bg-white p-2"
-          />
-          <p class="mt-3 text-xs leading-5 text-slate-500">
-            Scan with the Camera app on iPhone or iPad, or
-            <a href="https://apps.apple.com/us/app/keyaudit-pro/id6829339296" class="font-bold text-emerald-700 underline underline-offset-2">open the App Store</a>.
-          </p>
-        </section>
-
-        <section class="rounded-3xl border border-slate-200 bg-white shadow-sm p-6">
-          <h2 class="text-lg font-black text-emerald-700">Android</h2>
-          <ol class="mt-3 space-y-2 text-sm leading-6">
-            <li><span class="font-bold text-slate-900">1.</span> Open the web app in Chrome.</li>
-            <li><span class="font-bold text-slate-900">2.</span> Tap the menu (&#8942;).</li>
-            <li><span class="font-bold text-slate-900">3.</span> Tap <span class="font-bold text-slate-900">Install app</span> or <span class="font-bold text-slate-900">Add to Home screen</span>.</li>
-          </ol>
-          <p class="mt-3 text-xs leading-5 text-slate-500">You can also tap the install banner inside the app.</p>
-        </section>
-
-        <section class="rounded-3xl border border-slate-200 bg-white shadow-sm p-6">
-          <h2 class="text-lg font-black text-emerald-700">Desktop browsers</h2>
-          <ol class="mt-3 space-y-2 text-sm leading-6">
-            <li><span class="font-bold text-slate-900">1.</span> Open the web app in Chrome or Edge.</li>
-            <li><span class="font-bold text-slate-900">2.</span> Click the install icon in the address bar.</li>
-            <li><span class="font-bold text-slate-900">3.</span> Confirm to install.</li>
-          </ol>
-          <p class="mt-3 text-xs leading-5 text-slate-500">Prefer a full desktop install? <a href="index.html#pricing" class="font-bold text-emerald-700 underline underline-offset-2">Download the Windows/macOS app</a>.</p>
         </section>
       </div>
 
