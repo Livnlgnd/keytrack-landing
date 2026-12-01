@@ -70,14 +70,18 @@
         padding: 20px;
         box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
       }
-      .install-demo-media { max-width: 300px; margin: 16px auto 0; }
+      .install-demo-media { max-width: 340px; margin: 16px auto 0; }
       @media (min-width: 640px) {
         .install-card { padding: 24px; }
         .install-demo { padding: 24px; }
       }
       @media (min-width: 1024px) {
-        .install-layout { grid-template-columns: minmax(0, 1fr) 320px; }
-        .install-demo-media { max-width: 260px; }
+        .install-layout { grid-template-columns: minmax(0, 1fr) 380px; }
+        .install-demo-media { max-width: 332px; }
+      }
+      @media (min-width: 1280px) {
+        .install-layout { grid-template-columns: minmax(0, 1fr) 420px; }
+        .install-demo-media { max-width: 372px; }
       }
     </style>
       <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
@@ -185,7 +189,10 @@
                 </span>
               </button>
             </div>
-            <p class="mt-2 text-center text-xs font-semibold text-slate-400">27 seconds</p>
+            <div class="mt-2 flex items-center justify-center gap-3 text-xs font-semibold text-slate-400">
+              <span>27 seconds</span>
+              <button type="button" data-demo-fullscreen class="rounded-full border border-white/20 px-3 py-1 font-bold text-white transition hover:bg-white/10">Full screen</button>
+            </div>
           </div>
         </section>
       </div>
@@ -250,6 +257,19 @@
           video.addEventListener('pause', sync);
           video.addEventListener('ended', sync);
           sync();
+        });
+        document.querySelectorAll('[data-demo-fullscreen]').forEach(function (button) {
+          var media = button.closest('.install-demo-media');
+          var video = media && media.querySelector('[data-demo-video]');
+          if (!video) return;
+          button.addEventListener('click', function () {
+            void video.play();
+            if (typeof video.requestFullscreen === 'function') {
+              video.requestFullscreen().catch(function () {});
+            } else if (typeof video.webkitEnterFullscreen === 'function') {
+              video.webkitEnterFullscreen();
+            }
+          });
         });
       })();
     </script></body>
