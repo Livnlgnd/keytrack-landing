@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/install-app.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leave a Review - KeyAudit Pro</title>
+    <meta name="description" content="Share your experience with KeyAudit Pro. Reviews help other property managers and dealerships find the app." />
+    <link rel="canonical" href="https://keyauditpro.com/review.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="KeyAudit Pro" />
+    <meta name="color-scheme" content="light" />
+    <style>
+      html { color-scheme: light; }
+      .rating-stars { display: flex; gap: 6px; }
+      .rating-star {
+        border: 0;
+        background: transparent;
+        padding: 2px;
+        cursor: pointer;
+        color: #cbd5e1;
+        transition: color 120ms ease, transform 120ms ease;
+      }
+      .rating-star:hover { transform: translateY(-1px); }
+      .rating-star svg { display: block; width: 34px; height: 34px; }
+      .rating-star[aria-checked='true'] { color: #f59e0b; }
+    </style>
+    <link rel="stylesheet" href="assets/tailwind.css" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  </head>
+  <body class="bg-white font-sans text-slate-900 antialiased">
+    <header class="border-b border-slate-200">
+      <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
+        <a href="index.html" class="flex items-center gap-3 text-slate-900">
+          <span class="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/25">
+            <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true">
+              <circle cx="8.5" cy="10" r="3.5" stroke="currentColor" stroke-width="2" />
+              <path d="M11 12.5 18 19.5M15 16.5l2.5-2.5M18 19.5l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>
+            <span class="block text-sm font-black tracking-tight">KeyAudit Pro</span>
+            <span class="block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Reviews</span>
+          </span>
+        </a>
+        <a href="index.html" class="text-xs font-bold text-slate-600 transition hover:text-slate-900">Back to site</a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <p class="text-xs font-black uppercase tracking-[0.2em] text-emerald-700">Customer reviews</p>
+      <h1 class="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">Leave a review</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-7 text-slate-600">
+        Thanks for using KeyAudit Pro. Tell us how it&rsquo;s working &mdash; a short review helps other property
+        managers and dealerships decide if it fits their key control.
+      </p>
+
+      <section class="mt-10 rounded-3xl border border-slate-200 bg-white shadow-sm p-6">
+          <form id="review-form" class="space-y-4" novalidate>
+            <div>
+              <span class="block text-sm font-bold text-slate-800">Your rating</span>
+              <div id="rating" class="rating-stars mt-2" role="radiogroup" aria-label="Star rating">
+                <button type="button" class="rating-star" data-value="1" role="radio" aria-checked="false" aria-label="1 star">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" /></svg>
+                </button>
+                <button type="button" class="rating-star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" /></svg>
+                </button>
+                <button type="button" class="rating-star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" /></svg>
+                </button>
+                <button type="button" class="rating-star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" /></svg>
+                </button>
+                <button type="button" class="rating-star" data-value="5" role="radio" aria-checked="true" aria-label="5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" /></svg>
+                </button>
+              </div>
+              <p id="rating-label" class="mt-1 text-xs font-semibold text-slate-500">5 of 5</p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="review-name" class="block text-sm font-bold text-slate-800">Name</label>
+                <input
+                  id="review-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Jordan Avery"
+                  class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                />
+              </div>
+              <div>
+                <label for="review-company" class="block text-sm font-bold text-slate-800">
+                  Company <span class="font-medium text-slate-500">(optional)</span>
+                </label>
+                <input
+                  id="review-company"
+                  name="company"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Cedar Ridge Property Management"
+                  class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="review-text" class="block text-sm font-bold text-slate-800">Your review</label>
+              <textarea
+                id="review-text"
+                name="review"
+                rows="5"
+                placeholder="What changed after you started tracking keys with KeyAudit Pro?"
+                class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="submit"
+                class="inline-flex h-11 items-center justify-center rounded-xl bg-emerald-600 px-5 text-sm font-black text-white transition hover:bg-emerald-700"
+              >
+                Send my review
+              </button>
+              <button
+                id="copy-review"
+                type="button"
+                class="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 transition hover:bg-slate-100"
+              >
+                Copy review
+              </button>
+            </div>
+            <p id="review-status" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold leading-6 text-emerald-900" role="status"></p>
+            <p class="text-xs leading-5 text-slate-500">
+              Sending opens your email app with the review filled in, addressed to
+              <a href="mailto:support@keyauditpro.com" class="font-bold text-emerald-700 underline decoration-emerald-600/40 underline-offset-2">support@keyauditpro.com</a>.
+              We read every message and will ask before quoting you publicly.
+            </p>
+          </form>
+        </section>
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <section class="rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
+          <h2 class="text-lg font-black text-slate-900">On an iPhone or iPad?</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-700">
+            A quick App Store rating helps the most. It takes about a minute and shows up right on the listing.
+          </p>
+          <a
+            href="https://apps.apple.com/us/app/keyaudit-pro/id6829339296?action=write-review"
+            target="_blank"
+            rel="noreferrer"
+            class="mt-4 inline-flex h-11 items-center justify-center rounded-xl bg-emerald-600 px-5 text-sm font-black text-white transition hover:bg-emerald-700"
+          >
+            Rate on the App Store
+          </a>
+        </section>
+
+        <section class="rounded-3xl border border-slate-200 bg-white shadow-sm p-6">
+          <h2 class="text-lg font-black text-slate-900">Something not working?</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            Send us the details and we&rsquo;ll fix it before you write anything public. Include your company,
+            platform, and what you expected to happen.
+          </p>
+          <a
+            href="mailto:support@keyauditpro.com?subject=KeyAudit%20Pro%20feedback"
+            class="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 transition hover:bg-slate-100"
+          >
+            Email support
+          </a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t border-slate-200">
+      <div class="mx-auto flex max-w-4xl flex-col gap-2 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p>&copy; 2026 Vybelive LLC. KeyAudit Pro.</p>
+        <div class="flex gap-4">
+          <a href="app.html" class="hover:text-slate-900">Download app</a>
+          <a href="about.html" class="hover:text-slate-900">About Us</a>
+          <a href="privacy.html" class="hover:text-slate-900">Privacy</a>
+          <a href="terms.html" class="hover:text-slate-900">Terms</a>
+          <a href="support.html" class="hover:text-slate-900">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var rating = 5
+        var stars = Array.prototype.slice.call(document.querySelectorAll('.rating-star'))
+        var ratingLabel = document.getElementById('rating-label')
+        var form = document.getElementById('review-form')
+        var status = document.getElementById('review-status')
+        var copyButton = document.getElementById('copy-review')
+
+        function paint() {
+          stars.forEach(function (star) {
+            var value = Number(star.getAttribute('data-value'))
+            var active = value <= rating
+            star.setAttribute('aria-checked', value === rating ? 'true' : 'false')
+            star.style.color = active ? '#f59e0b' : '#cbd5e1'
+          })
+          ratingLabel.textContent = rating + ' of 5'
+        }
+
+        stars.forEach(function (star) {
+          star.addEventListener('click', function () {
+            rating = Number(star.getAttribute('data-value')) || 5
+            paint()
+          })
+        })
+        paint()
+
+        function fields() {
+          return {
+            name: document.getElementById('review-name').value.trim(),
+            company: document.getElementById('review-company').value.trim(),
+            review: document.getElementById('review-text').value.trim(),
+          }
+        }
+
+        function reviewBody() {
+          var data = fields()
+          return [
+            'Rating: ' + rating + '/5',
+            'Name: ' + (data.name || '(not provided)'),
+            data.company ? 'Company: ' + data.company : null,
+            '',
+            data.review || '(no review text)',
+          ]
+            .filter(function (line) {
+              return line !== null
+            })
+            .join('\n')
+        }
+
+        function showStatus(message, isError) {
+          status.textContent = message
+          status.classList.remove('hidden')
+          status.classList.toggle('border-emerald-200', !isError)
+          status.classList.toggle('bg-emerald-50', !isError)
+          status.classList.toggle('text-emerald-900', !isError)
+          status.classList.toggle('border-rose-400/20', Boolean(isError))
+          status.classList.toggle('bg-rose-50', Boolean(isError))
+          status.classList.toggle('text-rose-700', Boolean(isError))
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault()
+          var data = fields()
+          if (!data.name || !data.review) {
+            showStatus('Add your name and a short review before sending.', true)
+            return
+          }
+          var subject = 'KeyAudit Pro review (' + rating + '/5)'
+          var href =
+            'mailto:support@keyauditpro.com?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(reviewBody())
+          window.location.href = href
+          showStatus('Opening your email app. If nothing happens, use Copy review and send it to support@keyauditpro.com.', false)
+        })
+
+        copyButton.addEventListener('click', function () {
+          var text = reviewBody()
+          function done() {
+            showStatus('Review copied. Paste it into an email to support@keyauditpro.com.', false)
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              showStatus('Could not copy automatically. Select the text and copy it manually.', true)
+            })
+            return
+          }
+          showStatus('Could not copy automatically. Select the text and copy it manually.', true)
+        })
+      })()
+    </script>
+  </body>
+</html>
