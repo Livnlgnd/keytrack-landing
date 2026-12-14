@@ -55,16 +55,16 @@
             Get your signed license key.
           </h1>
           <p class="mt-4 max-w-xl text-base leading-7 text-slate-600">
-            Enter your Creem checkout ID. We verify the payment with Creem, then sign a
-            license key for your installation. After checkout, Creem returns you here with the
+            Enter your Polar checkout ID. We verify the payment with Polar, then sign a
+            license key for your installation. After checkout, Polar returns you here with the
             checkout ID filled in automatically.
           </p>
 
           <div class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
             <p class="text-sm font-bold text-emerald-700">Where to find your checkout details</p>
             <p class="mt-1 text-xs leading-5 text-emerald-800/80">
-              Creem checkout IDs start with <strong class="font-bold">ch_</strong>. Use the
-              checkout ID from your Creem receipt or the return link shown after payment.
+              Polar checkout IDs are UUIDs such as <strong class="font-bold">80e8a64d-d2e0-43f0-acf2-9728e7af8910</strong>. Use the
+              checkout ID from your Polar receipt or the return link shown after payment.
               Legacy Stripe session IDs beginning with <strong class="font-bold">cs_</strong>
               still work.
             </p>
@@ -90,14 +90,14 @@
         <div class="rounded-[2rem] border border-slate-200 bg-white shadow-sm p-6 sm:p-8">
           <form id="license-form" class="space-y-4">
             <div>
-              <label for="order-id" class="block text-sm font-bold text-slate-800">Creem checkout ID</label>
+              <label for="order-id" class="block text-sm font-bold text-slate-800">Polar checkout ID</label>
               <input
                 id="order-id"
                 name="checkout_id"
                 type="text"
                 inputmode="text"
                 autocomplete="off"
-                placeholder="ch_..."
+                placeholder="80e8a64d-d2e0-43f0-acf2-9728e7af8910"
                 class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
               />
             </div>
@@ -226,6 +226,7 @@
       const stripeSessionId = params.get('session_id')?.trim() || '';
       const creemCheckoutId = params.get('checkout_id')?.trim() || '';
       const isStripe = params.get('provider') === 'stripe' || /^cs_/.test(stripeSessionId);
+      const isPolar = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(creemCheckoutId);
 
       if (creemCheckoutId) orderInput.value = creemCheckoutId;
       if (stripeSessionId) orderInput.value = stripeSessionId;
@@ -253,7 +254,9 @@
           setStatus(
             isStripe
               ? 'Enter the Stripe checkout session ID.'
-              : 'Enter the Creem checkout ID.',
+              : isPolar
+                ? 'Enter the Polar checkout ID.'
+                : 'Enter the Creem checkout ID.',
             'error',
           );
           return;
@@ -266,7 +269,11 @@
         try {
           const url = new URL(
             LICENSE_API_URL.replace(/\/$/, '') +
-              (isStripe ? '/api/stripe/license' : '/api/creem/license'),
+              (isStripe
+                ? '/api/stripe/license'
+                : isPolar
+                  ? '/api/polar/license'
+                  : '/api/creem/license'),
           );
           if (isStripe) {
             url.searchParams.set('session_id', orderId);

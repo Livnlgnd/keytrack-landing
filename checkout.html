@@ -47,13 +47,13 @@
     <main>
       <div class="spinner" id="spinner"></div>
       <h1>Opening secure checkout</h1>
-      <p id="status">Connecting to Creem…</p>
+      <p id="status">Connecting to Polar…</p>
       <p id="error" hidden></p>
       <p><a href="./index.html#pricing" id="back">Back to pricing</a></p>
     </main>
     <script>
-      const CHECKOUT_API = 'https://keytrack-license.joshua-c77.workers.dev/api/creem/checkout'
-      const SUCCESS_URL = 'https://keyauditpro.com/license.html'
+      const CHECKOUT_API = 'https://keytrack-license.joshua-c77.workers.dev/api/polar/checkout'
+      const SUCCESS_URL = 'https://keyauditpro.com/license.html?checkout_id={CHECKOUT_ID}'
 
       const PRODUCTS = {
         'price_1UXR4dPlnAdoCAVXibFimyvV': 'kap_apt_100',
@@ -100,7 +100,7 @@
           if (!response.ok || !payload.url) {
             throw new Error(payload.error || 'Checkout could not start.')
           }
-          status.textContent = 'Redirecting to Creem…'
+          status.textContent = 'Redirecting to Polar…'
           window.location.assign(payload.url)
         } catch (error) {
           spinner.hidden = true
