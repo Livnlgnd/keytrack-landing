@@ -79,7 +79,7 @@
           </div>
 
           <a
-            href="https://github.com/Livnlgnd/keytrack-landing/releases/download/v0.1.49/KeyAudit-Pro-0.1.49-setup.exe"
+            href="https://github.com/Livnlgnd/keytrack-landing/releases/download/v0.1.50/KeyAudit-Pro-0.1.50-setup.exe"
             class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-slate-600 transition hover:text-slate-900"
           >
             Download the KeyAudit Pro installer
@@ -164,7 +164,7 @@
               </button>
               <a
                 id="download-button"
-                href="https://github.com/Livnlgnd/keytrack-landing/releases/download/v0.1.49/KeyAudit-Pro-0.1.49-setup.exe"
+                href="https://github.com/Livnlgnd/keytrack-landing/releases/download/v0.1.50/KeyAudit-Pro-0.1.50-setup.exe"
                 aria-disabled="true"
                 class="inline-flex h-11 items-center justify-center rounded-xl bg-emerald-600 px-5 text-sm font-black text-white opacity-50 transition hover:bg-emerald-700"
               >
@@ -298,7 +298,8 @@
           const lanSync = data.lanSyncExpiresAt
             ? ' LAN Sync is active until ' + new Date(data.lanSyncExpiresAt).toLocaleDateString() + '.'
             : '';
-          setStatus('License ready for ' + data.company + '.' + expires + lanSync + ' Copy the key and apply it in KeyAudit Pro.', 'success');
+          const doorloop = data.doorloopSync ? ' DoorLoop sync is unlocked.' : '';
+          setStatus('License ready for ' + data.company + '.' + expires + lanSync + doorloop + ' Copy the key and apply it in KeyAudit Pro.', 'success');
           copyButton.focus();
         } catch (error) {
           setStatus(error instanceof Error ? error.message : 'That license could not be issued.', 'error');
