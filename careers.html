@@ -529,6 +529,74 @@
       .apply-fallback .btn { padding: 0.5rem 0.75rem; font-size: 0.75rem; border-radius: 0.65rem; }
       .apply-error { color: var(--rose-ink); font-size: 0.82rem; font-weight: 600; }
       .apply-success { border: 1px solid var(--emerald-line); background: var(--emerald-soft); color: #065f46; border-radius: 0.9rem; padding: 0.9rem 1rem; font-size: 0.88rem; line-height: 1.55; }
+    
+      /* Careers directory job listings */
+      .job-list { margin-top: 2.25rem; display: flex; flex-direction: column; gap: 1rem; }
+      .job-listing { display: flex; flex-direction: column; gap: 1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-2xl); padding: 1.5rem 1.75rem; box-shadow: var(--shadow-card); }
+      @media (min-width: 760px) { .job-listing { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; } }
+      .job-listing-body { min-width: 0; }
+      .job-id-tag { font-size: 0.64rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--emerald-dark); }
+      .job-listing h3 { margin-top: 0.35rem; font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink-strong); }
+      .job-listing-meta { margin-top: 0.45rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+      .job-listing p.job-listing-desc { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.6; color: var(--muted); max-width: 46rem; }
+      .job-listing .btn { flex: none; align-self: flex-start; }
+      .jobs-footnote { margin-top: 1.25rem; font-size: 0.85rem; color: var(--muted); }
+      .jobs-footnote a { color: var(--emerald-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+      /* isolved-style job detail view */
+      [hidden] { display: none !important; }
+      .job-detail-container { padding-top: 2rem; padding-bottom: 4.5rem; }
+      .job-back-link { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 700; color: var(--emerald-dark); transition: color 0.15s; }
+      .job-back-link:hover { color: #065f46; text-decoration: underline; text-underline-offset: 3px; }
+      .job-detail-grid { display: grid; gap: 2.5rem; margin-top: 1.5rem; }
+      @media (min-width: 1000px) { .job-detail-grid { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 3rem; align-items: start; } }
+      .job-main { min-width: 0; }
+      .job-main h1 { font-size: clamp(2rem, 3.4vw, 2.65rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 900; color: var(--ink-strong); }
+      .job-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin-top: 1rem; font-size: 0.86rem; font-weight: 700; color: var(--muted); }
+      .job-meta-sep { color: #cbd5e1; font-weight: 400; }
+      .job-divider { border: 0; border-top: 1px solid var(--line); margin: 1.6rem 0 0; }
+      .job-section { margin-top: 2rem; }
+      .job-section:first-child { margin-top: 1.75rem; }
+      .job-section h2 { font-size: 1.1rem; font-weight: 900; letter-spacing: -0.01em; color: var(--ink-strong); }
+      .job-section p { margin-top: 0.75rem; font-size: 1rem; line-height: 1.75; color: #334155; }
+      .job-bullets { margin: 0.85rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+      .job-bullets li { position: relative; padding-left: 1.15rem; font-size: 0.98rem; line-height: 1.7; color: #334155; }
+      .job-bullets li::before { content: "•"; position: absolute; left: 0; color: var(--emerald-dark); font-weight: 900; }
+      .job-bullets strong { color: var(--ink-strong); font-weight: 800; }
+      .job-comp-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+      .job-comp-table th, .job-comp-table td { padding: 0.7rem 0; border-bottom: 1px solid var(--line); text-align: left; color: #334155; line-height: 1.5; }
+      .job-comp-table thead th { padding-top: 0; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-2); }
+      .job-comp-table th:last-child, .job-comp-table td:last-child { text-align: right; white-space: nowrap; font-weight: 800; color: var(--ink-strong); }
+      .job-payout-list { margin-top: 1rem; display: grid; gap: 0.5rem; }
+      .job-payout-row { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem; line-height: 1.5; color: #334155; }
+      .job-payout-row strong { color: var(--ink-strong); white-space: nowrap; }
+      .job-comp-note { margin-top: 1rem !important; font-size: 0.78rem !important; line-height: 1.6 !important; color: var(--muted-2) !important; }
+      .job-detail-bottom { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+      .job-rail { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+      @media (min-width: 1000px) { .job-rail { position: sticky; top: 5.5rem; } }
+      .job-rail-card { background: #fff; border: 1px solid var(--line); border-radius: 1.5rem; padding: 1.5rem; box-shadow: var(--shadow-card); }
+      .job-rail-card h2 { font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em; color: var(--ink-strong); }
+      .job-rail-sub { margin-top: 0.35rem; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+      .job-apply-form { margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+      .job-field label { display: block; margin-bottom: 0.3rem; font-size: 0.76rem; font-weight: 700; color: var(--ink); }
+      .job-field input, .job-field textarea { width: 100%; border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.65rem 0.75rem; font-size: 0.88rem; color: var(--ink); background: #fff; outline: none; }
+      .job-field input:focus, .job-field textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12); }
+      .job-field textarea { min-height: 5.5rem; resize: vertical; }
+      .job-name-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+      .job-apply-form .btn-primary { width: 100%; padding: 0.82rem 1rem; font-size: 0.92rem; border-radius: 0.8rem; }
+      .job-error { font-size: 0.78rem; font-weight: 600; color: var(--rose-ink); }
+      .job-success { border: 1px solid var(--emerald-line); background: var(--emerald-soft); color: #065f46; border-radius: 0.75rem; padding: 0.8rem 0.9rem; font-size: 0.82rem; line-height: 1.55; }
+      .job-apply-fallback { margin-top: 0.85rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.78rem; line-height: 1.55; color: var(--muted); }
+      .job-apply-fallback-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
+      .job-link-btn { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; font-weight: 700; color: var(--emerald-dark); text-decoration: underline; text-decoration-color: rgba(5, 150, 105, 0.4); text-underline-offset: 2px; }
+      .job-link-btn:hover { color: #065f46; }
+      .job-share-buttons { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .job-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.6rem; padding: 0.5rem 0.65rem; font-size: 0.75rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+      .job-share-btn:hover { background: var(--bg-soft); border-color: #cbd5e1; }
+      .job-share-btn svg { width: 0.85rem; height: 0.85rem; flex: none; }
+      .job-share-status { margin-top: 0.55rem; min-height: 1.1rem; font-size: 0.76rem; font-weight: 700; color: var(--emerald-dark); }
+      @media (max-width: 420px) { .job-name-row { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
@@ -562,6 +630,7 @@
     </header>
 
     <main>
+      <div id="careers-directory">
       <!-- ============ HERO ============ -->
       <section class="careers-hero" id="hero" aria-labelledby="careers-hero-heading">
         <div class="container careers-hero-grid">
@@ -743,108 +812,153 @@
         </div>
       </section>
 
-      <!-- ============ OPEN ROLES ============ -->
+      <!-- ============ OPEN ROLES DIRECTORY ============ -->
       <section class="section section-white" id="open-roles" aria-labelledby="roles-heading">
         <div class="container">
           <div class="section-head-center">
             <p class="eyebrow">Open roles</p>
-            <h2 class="section-title" id="roles-heading">Own your territory. Close real deals.</h2>
-            <p class="section-lead">One role, one product, one simple promise: you bring the relationships, we equip you to close.</p>
+            <h2 class="section-title" id="roles-heading">Four ways to work with us.</h2>
+            <p class="section-lead">Click any role to see the full description, compensation structure, and Apply Now form.</p>
           </div>
 
-          <article class="role-card">
-            <div class="role-head">
-              <div>
-                <h3>B2B Sales Partner — Multifamily Property Management &amp; Auto Dealerships</h3>
-                <div class="role-meta">
-                  <span>Remote or Field</span>
-                  <span>Commission Only (1099 / Independent Sales Partner)</span>
-                </div>
+          <div class="job-list">
+            <article class="job-listing">
+              <div class="job-listing-body">
+                <p class="job-id-tag">KAP-101</p>
+                <h3>B2B Account Executive — Multifamily Property Management</h3>
+                <p class="job-listing-meta">Remote / Field (United States) · 1099 Independent Partner · 25%–40% Commission Accelerator</p>
+                <p class="job-listing-desc">Own a multifamily territory and sell KeyAudit Pro to property managers at 100–1,000+ unit communities with a 14-day free trial and one-time perpetual licenses.</p>
               </div>
-              <a href="#apply" class="btn btn-primary role-apply">Apply for this role</a>
-            </div>
-            <div class="role-body">
-              <div>
-                <h4>What You'll Do</h4>
-                <ul class="role-list">
-                  <li>Introduce KeyAudit Pro to multifamily property managers (100–1,000+ units) and auto dealership general managers and service managers.</li>
-                  <li>Guide interested prospects onto the 14-day free trial (up to 50 units or 5 dealership vehicles) and close one-time perpetual licenses.</li>
-                  <li>Work your own territory and hours with full product demos, demo licenses, and one-page ROI battlecards provided.</li>
-                </ul>
+              <a href="#job/kap-101" class="btn btn-outline" data-job-link="kap-101">View Job</a>
+            </article>
+
+            <article class="job-listing">
+              <div class="job-listing-body">
+                <p class="job-id-tag">KAP-102</p>
+                <h3>B2B Account Executive — Auto Dealerships &amp; Commercial Fleets</h3>
+                <p class="job-listing-meta">Remote / Field (United States) · 1099 Independent Partner · 25%–40% Commission Accelerator</p>
+                <p class="job-listing-desc">Prospect dealership general managers, service managers, and fleet operators, then convert 14-day trials into one-time perpetual licenses.</p>
               </div>
-              <div>
-                <h4>Who Thrives Here</h4>
-                <ul class="role-list">
-                  <li>Self-starters with B2B outbound, field sales, property management, or auto dealership experience.</li>
-                  <li>Closers who prefer high-margin upfront payouts over capped salaries.</li>
-                  <li>Relationship builders who want a simple, honest product to stand behind.</li>
-                </ul>
+              <a href="#job/kap-102" class="btn btn-outline" data-job-link="kap-102">View Job</a>
+            </article>
+
+            <article class="job-listing">
+              <div class="job-listing-body">
+                <p class="job-id-tag">KAP-103</p>
+                <h3>Outbound Appointment Setter / SDR (Commission-Only)</h3>
+                <p class="job-listing-meta">Remote (United States) · 1099 Independent Partner · 15%–20% Per Closed Deal</p>
+                <p class="job-listing-desc">Book 15-minute demos and 14-day trial installs with property managers and dealership decision-makers, earn 15%–20% on every closed deal.</p>
               </div>
-            </div>
-          </article>
+              <a href="#job/kap-103" class="btn btn-outline" data-job-link="kap-103">View Job</a>
+            </article>
+
+            <article class="job-listing">
+              <div class="job-listing-body">
+                <p class="job-id-tag">KAP-104</p>
+                <h3>Industry Referral &amp; Affiliate Partner</h3>
+                <p class="job-listing-meta">Remote (United States) · 1099 Independent Partner · 15%–20% Finder's Fee / Rev-Share</p>
+                <p class="job-listing-desc">Make warm introductions from locksmith, property vendor, dealership supplier, and industry creator networks and earn a 15%–20% finder's fee on closed accounts.</p>
+              </div>
+              <a href="#job/kap-104" class="btn btn-outline" data-job-link="kap-104">View Job</a>
+            </article>
+          </div>
+
+          <p class="jobs-footnote">Not sure which role fits? Email <a href="mailto:support@keyauditpro.com">support@keyauditpro.com</a> and tell us about your network.</p>
         </div>
       </section>
 
-      <!-- ============ APPLICATION ============ -->
-      <section id="apply" class="section section-soft" aria-labelledby="apply-heading">
-        <div class="container" style="max-width: 52rem;">
-          <div class="section-head-center">
-            <p class="eyebrow">Apply</p>
-            <h2 class="section-title" id="apply-heading">Tell us about your network.</h2>
-            <p class="section-lead">We review every application personally and reply within two business days. No résumé upload needed — just the basics and a short note on your B2B or field sales background.</p>
-          </div>
-
-          <div class="apply-card">
-            <form class="apply-form" id="careers-apply-form" novalidate>
-              <div class="apply-grid">
-                <div class="field">
-                  <label for="ca-name">Full Name *</label>
-                  <input id="ca-name" name="name" required autocomplete="name" />
-                </div>
-                <div class="field">
-                  <label for="ca-email">Email Address *</label>
-                  <input id="ca-email" name="email" type="email" required autocomplete="email" />
-                </div>
-                <div class="field">
-                  <label for="ca-phone">Phone Number (optional)</label>
-                  <input id="ca-phone" name="phone" type="tel" autocomplete="tel" />
-                </div>
-                <div class="field">
-                  <label for="ca-territory">City / Territory *</label>
-                  <input id="ca-territory" name="territory" required placeholder="e.g. Tampa, FL / Central Florida" />
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="ca-product">Product Focus *</label>
-                <select id="ca-product" name="product" required>
-                  <option value="KeyAudit Pro (Property Management & Auto Dealerships)">KeyAudit Pro (Property Management &amp; Auto Dealerships)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="ca-background">Short Sales Background *</label>
-                <textarea id="ca-background" name="background" required placeholder="Industries you've sold into, typical deal sizes, examples of outbound or field sales wins, and the kinds of operators in your network."></textarea>
-              </div>
-
-              <p class="apply-error" id="ca-error" role="alert" hidden></p>
-
-              <div class="apply-actions">
-                <button type="submit" class="btn btn-primary">Submit Application</button>
-                <button type="button" class="btn btn-outline" id="ca-copy">Copy Email Details</button>
-              </div>
-
-              <div class="apply-fallback">
-                <span>Prefer email? Write to</span>
-                <code>support@keyauditpro.com</code>
-                <button type="button" class="btn btn-outline" id="ca-copy-address">Copy Address</button>
-              </div>
-
-              <div class="apply-success" id="ca-success" role="status" hidden></div>
-            </form>
+      <!-- ============ DIRECTORY APPLY CTA ============ -->
+      <section class="section section-soft" id="apply" aria-labelledby="dir-apply-heading">
+        <div class="container" style="max-width: 48rem; text-align: center;">
+          <p class="eyebrow">Apply</p>
+          <h2 class="section-title" id="dir-apply-heading">Pick the role that fits your network.</h2>
+          <p class="section-lead">Every role page includes the full description, compensation structure, and an Apply Now form. We review each application personally and reply within two business days.</p>
+          <div class="hero-ctas" style="justify-content: center;">
+            <a href="#open-roles" class="btn btn-primary">Explore Open Roles</a>
+            <a href="mailto:support@keyauditpro.com" class="text-link">Or email support@keyauditpro.com <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
+      </div>
+
+      <!-- ============ JOB DETAIL VIEW (isolved Hire style) ============ -->
+      <div id="job-detail" hidden>
+        <div class="container job-detail-container">
+          <a href="#open-roles" class="job-back-link" data-back-link>← Search All Open Roles</a>
+
+          <div class="job-detail-grid">
+            <article class="job-main">
+              <h1 id="job-title"></h1>
+              <p class="job-meta-line" id="job-meta"></p>
+              <hr class="job-divider" />
+              <div id="job-sections"></div>
+            </article>
+
+            <aside class="job-rail">
+              <div class="job-rail-card" id="job-apply-card">
+                <h2>Apply Now</h2>
+                <p class="job-rail-sub" id="job-apply-sub"></p>
+                <form class="job-apply-form" id="job-apply-form" novalidate>
+                  <div class="job-name-row">
+                    <div class="job-field">
+                      <label for="job-first">First Name *</label>
+                      <input id="job-first" name="firstName" required autocomplete="given-name" />
+                    </div>
+                    <div class="job-field">
+                      <label for="job-last">Last Name *</label>
+                      <input id="job-last" name="lastName" required autocomplete="family-name" />
+                    </div>
+                  </div>
+                  <div class="job-field">
+                    <label for="job-email">Email *</label>
+                    <input id="job-email" name="email" type="email" required autocomplete="email" />
+                  </div>
+                  <div class="job-field">
+                    <label for="job-phone">Phone Number</label>
+                    <input id="job-phone" name="phone" type="tel" autocomplete="tel" />
+                  </div>
+                  <div class="job-field">
+                    <label for="job-location">City &amp; State / Territory *</label>
+                    <input id="job-location" name="location" required placeholder="e.g. Tampa, FL" />
+                  </div>
+                  <div class="job-field">
+                    <label for="job-background">Brief Summary of Sales Background or Network *</label>
+                    <textarea id="job-background" name="background" rows="3" required placeholder="Industries, deal sizes, and the operators in your network."></textarea>
+                  </div>
+                  <p class="job-error" id="job-error" role="alert" hidden></p>
+                  <button type="submit" class="btn btn-primary">Submit Application</button>
+                </form>
+
+                <div class="job-apply-fallback">
+                  <div class="job-apply-fallback-row">
+                    <button type="button" class="job-link-btn" id="job-copy-email">Copy Application Email</button>
+                    <span>or email <button type="button" class="job-link-btn" id="job-copy-address">support@keyauditpro.com</button></span>
+                  </div>
+                </div>
+                <p class="job-success" id="job-success" role="status" hidden></p>
+              </div>
+
+              <div class="job-rail-card">
+                <h2>Share This Job</h2>
+                <div class="job-share-buttons">
+                  <button type="button" class="job-share-btn" id="job-copy-link">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    Copy Link
+                  </button>
+                  <a class="job-share-btn" id="job-share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a class="job-share-btn" id="job-share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+                  <a class="job-share-btn" id="job-share-email" href="#">Email</a>
+                </div>
+                <p class="job-share-status" id="job-share-status" role="status"></p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="job-detail-bottom">
+            <a href="#open-roles" class="job-back-link" data-back-link>← Back to All Jobs</a>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -917,6 +1031,157 @@
     <script>
       const supportEmail = 'support@keyauditpro.com';
 
+      const JOBS = {
+        'kap-101': {
+          id: 'KAP-101',
+          title: 'B2B Account Executive — Multifamily Property Management',
+          meta: ['Remote / Field (United States)', '1099 Independent Partner', '25%–40% Commission Accelerator'],
+          about:
+            'KeyAudit Pro is offline-first key-control and custody audit desktop software built for multifamily property managers and auto dealerships. It is sold as one-time perpetual licenses ($500 Starter, $1,900 Pro, $3,150 Portfolio) with a 14-day free trial and zero monthly SaaS fees.',
+          duties: [
+            ['Own the multifamily territory:', 'prospect and run short product demos with property managers, regional managers, and leasing office leads at 100–1,000+ unit communities.'],
+            ['Lead with the free trial:', 'help prospects install KeyAudit Pro and test a 14-day, 50-unit trial against their existing key board.'],
+            ['Close perpetual licenses:', 'convert trials into one-time Starter ($500), Pro ($1,900), and Portfolio ($3,150) licenses.'],
+            ['Build a repeatable pipeline:', 'manage your own schedule, outreach, and follow-up with demo licenses and one-page ROI battlecards provided.'],
+            ['Stay in the loop:', 'share field feedback and deal progress directly with the founder.'],
+          ],
+          lookingFor: [
+            '2+ years of B2B outbound, field sales, or account executive experience.',
+            'Existing relationships or comfort selling into multifamily property management, apartment communities, or related vendor networks.',
+            'Comfortable running short discovery calls and product demos over video or in person.',
+            'Self-directed closer who prefers uncapped commission over a capped salary.',
+          ],
+          comp: {
+            intro:
+              '100% commission-based independent sales partnership (1099), uncapped, paid upon cleared customer payment. Our monthly accelerator applies retroactively to all collected self-sourced sales in the calendar month:',
+            tiers: [
+              ['$0 – $2,499 collected in a calendar month', '25%'],
+              ['$2,500 – $4,999 collected in a calendar month', '30% (retroactive to $0)'],
+              ['$5,000 – $9,999 collected in a calendar month', '35% (retroactive to $0)'],
+              ['$10,000+ collected in a calendar month', '40% (retroactive to $0)'],
+            ],
+            payouts: [
+              ['Starter license — $500', '$125 – $200'],
+              ['Pro license — $1,900', '$475 – $760'],
+              ['Portfolio license — $3,150', '$787.50 – $1,260'],
+              ['Dealership license — $500', '$125 – $200'],
+            ],
+            note:
+              'Single-license payouts range from $125 to $1,260 depending on license size and monthly tier. Commissions are earned upon cleared customer payment.',
+          },
+        },
+        'kap-102': {
+          id: 'KAP-102',
+          title: 'B2B Account Executive — Auto Dealerships & Commercial Fleets',
+          meta: ['Remote / Field (United States)', '1099 Independent Partner', '25%–40% Commission Accelerator'],
+          about:
+            'KeyAudit Pro is offline-first key-control and custody audit desktop software built for multifamily property managers and auto dealerships. It is sold as one-time perpetual licenses ($500 Starter, $1,900 Pro, $3,150 Portfolio) with a 14-day free trial and zero monthly SaaS fees.',
+          duties: [
+            ['Own the dealership territory:', 'prospect general managers, service managers, and parts managers at independent and franchise auto dealerships and commercial fleet operators.'],
+            ['Lead with the free trial:', 'help dealerships install KeyAudit Pro and run a 14-day trial (up to 5 dealership vehicles) on their key board.'],
+            ['Close perpetual licenses:', 'convert trials into one-time licenses, including the 100-vehicle dealership license at $500.'],
+            ['Build a repeatable pipeline:', 'manage your own territory, schedule, and follow-up with demo licenses and one-page ROI battlecards provided.'],
+            ['Stay in the loop:', 'share field feedback and deal progress directly with the founder.'],
+          ],
+          lookingFor: [
+            '2+ years of B2B outbound, field sales, or account executive experience.',
+            'Existing relationships or comfort selling into auto dealerships, commercial fleets, or dealership vendor and supplier networks.',
+            'Comfortable running short discovery calls and product demos over video or in person.',
+            'Self-directed closer who prefers uncapped commission over a capped salary.',
+          ],
+          comp: {
+            intro:
+              '100% commission-based independent sales partnership (1099), uncapped, paid upon cleared customer payment. Our monthly accelerator applies retroactively to all collected self-sourced sales in the calendar month:',
+            tiers: [
+              ['$0 – $2,499 collected in a calendar month', '25%'],
+              ['$2,500 – $4,999 collected in a calendar month', '30% (retroactive to $0)'],
+              ['$5,000 – $9,999 collected in a calendar month', '35% (retroactive to $0)'],
+              ['$10,000+ collected in a calendar month', '40% (retroactive to $0)'],
+            ],
+            payouts: [
+              ['Dealership license — $500', '$125 – $200'],
+              ['Starter license — $500', '$125 – $200'],
+              ['Pro license — $1,900', '$475 – $760'],
+              ['Portfolio license — $3,150', '$787.50 – $1,260'],
+            ],
+            note:
+              'Single-license payouts range from $125 to $1,260 depending on license size and monthly tier. Commissions are earned upon cleared customer payment.',
+          },
+        },
+        'kap-103': {
+          id: 'KAP-103',
+          title: 'Outbound Appointment Setter / SDR (Commission-Only)',
+          meta: ['Remote (United States)', '1099 Independent Partner', '15%–20% Per Closed Deal'],
+          about:
+            'KeyAudit Pro is offline-first key-control and custody audit desktop software built for multifamily property managers and auto dealerships. It is sold as one-time perpetual licenses ($500 Starter, $1,900 Pro, $3,150 Portfolio) with a 14-day free trial and zero monthly SaaS fees.',
+          duties: [
+            ['Book qualified demos:', 'outbound calls, emails, and LinkedIn outreach to multifamily property managers and auto dealership decision-makers to book 15-minute product demos.'],
+            ['Open the door with free trials:', 'guide interested prospects to start a 14-day KeyAudit Pro trial and hand off qualified opportunities to an Account Executive or the founder.'],
+            ['Own your pipeline:', 'track outreach, conversations, and booked meetings in your own simple system.'],
+            ['Use provided scripts and battlecards:', 'work from target lists, call frameworks, and one-page ROI battlecards so outreach stays simple.'],
+            ['Stay in the loop:', 'coordinate with the founder and closers so every booked meeting gets fast, professional follow-up.'],
+          ],
+          lookingFor: [
+            '1+ years of outbound sales, appointment setting, SDR, or customer-facing B2B experience.',
+            'Comfortable with cold calls, email outreach, and keeping a clean activity pipeline.',
+            'Clear, confident communicator who can explain a simple one-time-license product in a few sentences.',
+            'Self-starter with consistent weekly activity and reliable follow-through.',
+          ],
+          comp: {
+            intro:
+              '100% commission-based independent partnership (1099), paid upon cleared customer payment. Earn 15%–20% of collected revenue on every closed deal that comes from a meeting you booked:',
+            tiers: null,
+            payouts: [
+              ['Starter license — $500', '$75 – $100'],
+              ['Pro license — $1,900', '$285 – $380'],
+              ['Portfolio license — $3,150', '$472.50 – $630'],
+              ['Dealership license — $500', '$75 – $100'],
+            ],
+            note:
+              '15%–20% per closed deal; final rate depends on the role structure agreed at onboarding. Commissions are earned upon cleared customer payment.',
+          },
+        },
+        'kap-104': {
+          id: 'KAP-104',
+          title: 'Industry Referral & Affiliate Partner',
+          meta: ['Remote (United States)', '1099 Independent Partner', "15%–20% Finder's Fee / Rev-Share"],
+          about:
+            'KeyAudit Pro is offline-first key-control and custody audit desktop software built for multifamily property managers and auto dealerships. It is sold as one-time perpetual licenses ($500 Starter, $1,900 Pro, $3,150 Portfolio) with a 14-day free trial and zero monthly SaaS fees.',
+          duties: [
+            ['Make warm introductions:', 'connect Vybelive LLC with property managers, apartment operators, auto dealers, and fleet teams who already trust your recommendation.'],
+            ['Refer from your network:', 'share KeyAudit Pro with locksmiths, property vendors, dealership suppliers, and industry creators who serve these buyers.'],
+            ['Let us run the demo:', 'hand off qualified introductions to the founder or an Account Executive to demo KeyAudit Pro and manage the sale.'],
+            ['Earn on closed deals:', "receive a 15%–20% finder's fee / revenue share on every collected customer payment from referrals that close."],
+            ['Stay in the loop:', 'get simple referral tracking, one-page product overviews, and a direct line to the founder.'],
+          ],
+          lookingFor: [
+            'Existing relationships in multifamily property management, auto dealerships, commercial fleets, or related locksmith, property vendor, dealership supplier, or industry creator networks.',
+            'A reputation for trusted recommendations and a willingness to make warm introductions.',
+            'Clear communicator who can explain KeyAudit Pro in a sentence or two and hand off to our team.',
+            'No sales quota or full-time commitment required — just genuine industry connections.',
+          ],
+          comp: {
+            intro:
+              "15%–20% finder's fee / rev-share on collected customer payments for referrals that close, paid upon cleared customer payment:",
+            tiers: null,
+            payouts: [
+              ['Starter license — $500', '$75 – $100'],
+              ['Pro license — $1,900', '$285 – $380'],
+              ['Portfolio license — $3,150', '$472.50 – $630'],
+              ['Dealership license — $500', '$75 – $100'],
+            ],
+            note:
+              'Finder’s fee rate is confirmed at onboarding. Commissions are earned upon cleared customer payment.',
+          },
+        },
+      };
+
+      let currentJobId = 'kap-101';
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
       async function copyText(text) {
         try {
           if (navigator.clipboard && window.isSecureContext) {
@@ -940,81 +1205,172 @@
         }
       }
 
-      function setButtonText(button, text) {
-        const original = button.dataset.originalLabel || button.textContent;
-        button.dataset.originalLabel = original;
-        button.textContent = text;
-        window.setTimeout(() => { button.textContent = original; }, 3000);
+      function jobFromHash() {
+        const match = location.hash.match(/^#job\/(kap-10[1-4])$/i);
+        return match ? match[1].toLowerCase() : null;
       }
 
-      const form = document.getElementById('careers-apply-form');
-      const errorBox = document.getElementById('ca-error');
-      const successBox = document.getElementById('ca-success');
+      function renderJob(jobId) {
+        const job = JOBS[jobId];
+        if (!job) return;
+        currentJobId = jobId;
+
+        document.getElementById('job-title').textContent = job.title;
+        document.getElementById('job-meta').innerHTML = job.meta
+          .map((part) => '<span>' + escapeHtml(part) + '</span>')
+          .join('<span class="job-meta-sep">|</span>');
+        document.getElementById('job-apply-sub').textContent = 'Role: ' + job.title + ' (' + job.id + ')';
+
+        const parts = [];
+        parts.push('<section class="job-section"><h2>About KeyAudit Pro (by Vybelive LLC)</h2><p>' + escapeHtml(job.about) + '</p></section>');
+        parts.push('<section class="job-section"><h2>What You’ll Do</h2><ul class="job-bullets">' + job.duties.map(([lead, text]) => '<li><strong>' + escapeHtml(lead) + '</strong> ' + escapeHtml(text) + '</li>').join('') + '</ul></section>');
+        parts.push('<section class="job-section"><h2>What We’re Looking For</h2><ul class="job-bullets">' + job.lookingFor.map((item) => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul></section>');
+
+        let compHtml = '<section class="job-section"><h2>Compensation &amp; Payout Structure</h2><p>' + escapeHtml(job.comp.intro) + '</p>';
+        if (job.comp.tiers) {
+          compHtml += '<table class="job-comp-table"><thead><tr><th scope="col">Collected in a calendar month</th><th scope="col">Commission</th></tr></thead><tbody>' +
+            job.comp.tiers.map(([range, rate]) => '<tr><td>' + escapeHtml(range) + '</td><td>' + escapeHtml(rate) + '</td></tr>').join('') +
+            '</tbody></table>';
+        }
+        if (job.comp.payouts) {
+          compHtml += '<div class="job-payout-list">' +
+            job.comp.payouts.map(([label, amount]) => '<div class="job-payout-row"><span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(amount) + '</strong></div>').join('') +
+            '</div>';
+        }
+        compHtml += '<p class="job-comp-note">' + escapeHtml(job.comp.note) + '</p></section>';
+        parts.push(compHtml);
+
+        document.getElementById('job-sections').innerHTML = parts.join('');
+
+        // Reset apply form state when switching jobs
+        const form = document.getElementById('job-apply-form');
+        form?.reset();
+        const error = document.getElementById('job-error');
+        if (error) error.hidden = true;
+        const success = document.getElementById('job-success');
+        if (success) success.hidden = true;
+
+        // Share links use the canonical URL including the job hash
+        const shareUrl = location.origin + location.pathname + '#job/' + jobId;
+        const shareText = job.title + ' at KeyAudit Pro (Vybelive LLC)';
+        document.getElementById('job-share-linkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl);
+        document.getElementById('job-share-x').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText);
+        document.getElementById('job-share-email').href = 'mailto:?subject=' + encodeURIComponent(shareText + ' — ' + job.id) + '&body=' + encodeURIComponent('Check out this role: ' + shareUrl);
+        const status = document.getElementById('job-share-status');
+        if (status) status.textContent = '';
+      }
+
+      function showView() {
+        const jobId = jobFromHash();
+        const directory = document.getElementById('careers-directory');
+        const detail = document.getElementById('job-detail');
+        if (jobId) {
+          renderJob(jobId);
+          directory.hidden = true;
+          detail.hidden = false;
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else {
+          detail.hidden = true;
+          directory.hidden = false;
+          if (location.hash === '#open-roles') {
+            window.setTimeout(() => {
+              const target = document.getElementById('open-roles');
+              if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+            }, 50);
+          }
+        }
+      }
+
+      window.addEventListener('hashchange', showView);
 
       function buildApplication() {
+        const form = document.getElementById('job-apply-form');
+        const job = JOBS[currentJobId];
         const get = (name) => String(new FormData(form).get(name) || '').trim();
-        const name = get('name');
+        const firstName = get('firstName');
+        const lastName = get('lastName');
         const email = get('email');
         const phone = get('phone');
-        const territory = get('territory');
-        const product = get('product');
+        const locationValue = get('location');
         const background = get('background');
         return {
-          name,
-          subject: 'Sales partner application — ' + (name || 'KeyAudit Pro'),
+          firstName,
+          lastName,
+          subject: 'Application: ' + job.title + ' (' + job.id + ') — ' + firstName + ' ' + lastName,
           body: [
-            'Full Name: ' + name,
-            'Email Address: ' + email,
-            'Phone Number: ' + (phone || '(not provided)'),
-            'City / Territory: ' + territory,
-            'Product focus: ' + product,
-            'Background: ' + background,
+            'Role: ' + job.title + ' (' + job.id + ')',
+            'First Name: ' + firstName,
+            'Last Name: ' + lastName,
+            'Email: ' + email,
+            'Phone: ' + (phone || '(not provided)'),
+            'City & State / Territory: ' + locationValue,
+            'Brief Summary of Sales Background or Network: ' + background,
           ].join('\n'),
         };
       }
 
-      function validateForm() {
+      function validateApplication() {
+        const form = document.getElementById('job-apply-form');
+        const error = document.getElementById('job-error');
         if (!form.reportValidity()) {
-          if (errorBox) {
-            errorBox.textContent = 'Please complete all required fields before submitting.';
-            errorBox.hidden = false;
+          if (error) {
+            error.textContent = 'Please complete all required fields before submitting.';
+            error.hidden = false;
           }
           return false;
         }
-        if (errorBox) errorBox.hidden = true;
+        if (error) error.hidden = true;
         return true;
       }
 
-      form?.addEventListener('submit', (event) => {
+      document.getElementById('job-apply-form')?.addEventListener('submit', (event) => {
         event.preventDefault();
-        if (!validateForm()) return;
+        if (!validateApplication()) return;
         const app = buildApplication();
         window.location.href = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent(app.subject) + '&body=' + encodeURIComponent(app.body);
-        if (successBox) {
-          successBox.innerHTML = 'Thanks, ' + app.name.replace(/[<>&]/g, '') + '! Your email app should open addressed to <strong>' + supportEmail + '</strong> with your application. If no mail app opened, use <strong>Copy Email Details</strong> and paste it into Gmail or Outlook — or email us directly.';
-          successBox.hidden = false;
-          successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const success = document.getElementById('job-success');
+        if (success) {
+          success.innerHTML = 'Thanks, ' + escapeHtml(app.firstName) + '! Your email app should open addressed to <strong>' + supportEmail + '</strong> with your application. If no mail app opened, use <strong>Copy Application Email</strong> and paste it into Gmail or Outlook — or email us directly.';
+          success.hidden = false;
         }
       });
 
-      document.getElementById('ca-copy')?.addEventListener('click', async () => {
-        if (!validateForm()) return;
+      document.getElementById('job-copy-email')?.addEventListener('click', async () => {
+        if (!validateApplication()) return;
         const app = buildApplication();
         const text = 'To: ' + supportEmail + '\nSubject: ' + app.subject + '\n\n' + app.body;
+        const button = document.getElementById('job-copy-email');
         const copied = await copyText(text);
-        setButtonText(document.getElementById('ca-copy'), copied ? 'Copied — paste into Gmail or Outlook' : 'Could not copy — email us directly');
-        if (successBox) {
-          successBox.textContent = copied
-            ? 'Application details copied to your clipboard. Paste them into a new message and send to ' + supportEmail + ' — we reply within two business days.'
+        const original = button.dataset.label || button.textContent;
+        button.dataset.label = original;
+        button.textContent = copied ? 'Copied — paste into Gmail or Outlook' : 'Could not copy — email us directly';
+        window.setTimeout(() => { button.textContent = original; }, 3000);
+        const success = document.getElementById('job-success');
+        if (success) {
+          success.textContent = copied
+            ? 'Application email copied to your clipboard. Paste it into a new message and send to ' + supportEmail + ' — we reply within two business days.'
             : 'Clipboard is unavailable in this browser. Please email ' + supportEmail + ' directly.';
-          successBox.hidden = false;
+          success.hidden = false;
         }
       });
 
-      document.getElementById('ca-copy-address')?.addEventListener('click', async () => {
+      document.getElementById('job-copy-address')?.addEventListener('click', async () => {
+        const button = document.getElementById('job-copy-address');
         const copied = await copyText(supportEmail);
-        setButtonText(document.getElementById('ca-copy-address'), copied ? 'Copied ✓' : 'Copy failed');
+        const original = button.dataset.label || button.textContent;
+        button.dataset.label = original;
+        button.textContent = copied ? 'Copied ✓' : 'Copy failed';
+        window.setTimeout(() => { button.textContent = original; }, 2000);
       });
+
+      document.getElementById('job-copy-link')?.addEventListener('click', async () => {
+        const status = document.getElementById('job-share-status');
+        if (status) status.textContent = 'Link Copied!';
+        await copyText(location.href);
+        window.setTimeout(() => { if (status) status.textContent = ''; }, 2500);
+      });
+
+      showView();
     </script>
   </body>
 </html>
