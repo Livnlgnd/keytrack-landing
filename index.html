@@ -251,6 +251,7 @@
       .hero-sub { margin-top: 1.25rem; max-width: 38rem; font-size: 1.05rem; line-height: 1.65; color: var(--muted); }
       .hero-ctas { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
       .hero-ctas .btn { padding: 0.9rem 1.3rem; font-size: 0.95rem; border-radius: 0.95rem; }
+      .hero-cta-note { margin-top: 0.65rem; font-size: 0.78rem; font-weight: 600; color: var(--muted-2); }
       .hero-trust { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; max-width: 40rem; }
       @media (min-width: 720px) { .hero-trust { grid-template-columns: repeat(4, minmax(0, auto)); } }
       .trust-badge {
@@ -348,6 +349,9 @@
       @media (min-width: 560px) { .csv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (min-width: 1000px) { .csv-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
       .csv-tile, .csv-extra { background: #fff; border: 1px solid var(--line); border-radius: 1.15rem; padding: 0.95rem; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+      .csv-tile { padding: 1rem; gap: 0.6rem; justify-content: space-between; min-height: 5.9rem; }
+      .csv-badges { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+      .csv-badges .badge { font-size: 0.54rem; padding: 0.26rem 0.48rem; letter-spacing: 0.03em; }
       .csv-tile strong, .csv-extra strong { font-size: 0.95rem; font-weight: 900; color: var(--ink-strong); }
       .csv-tile p, .csv-extra p { font-size: 0.72rem; line-height: 1.5; color: var(--muted); margin: 0; }
       .csv-tile .badge, .csv-extra .badge { align-self: flex-start; font-size: 0.52rem; padding: 0.25rem 0.45rem; letter-spacing: 0.03em; }
@@ -513,9 +517,10 @@
             </p>
 
             <div class="hero-ctas">
-              <a href="#download" class="btn btn-primary">Start Free 50-Unit Trial</a>
+              <a href="#download" class="btn btn-primary">Start 14-Day Free Trial</a>
               <button type="button" class="btn btn-outline" data-open-modal="walkthrough">Book a 10-Min Walkthrough</button>
             </div>
+            <p class="hero-cta-note">Up to 50 units · No credit card required</p>
 
             <div class="hero-trust" aria-label="KeyAudit Pro highlights">
               <span class="trust-badge">
@@ -546,7 +551,7 @@
                     <span class="preview-avatar">RB</span>
                     <div>
                       <strong>Riverbend Apartments</strong>
-                      <span>Holding the Bag · Leasing Office</span>
+                      <span>248 Units · Leasing Office</span>
                     </div>
                   </div>
                   <span class="preview-live"><span class="dot"></span> On device</span>
@@ -715,28 +720,38 @@
               <div class="csv-tiles">
                 <div class="csv-tile">
                   <strong>AppFolio</strong>
-                  <p>Seamless CSV import of unit lists, tenant rosters, and vendor directories.</p>
-                  <span class="badge badge-soon">API Compatibility Coming Soon</span>
+                  <div class="csv-badges">
+                    <span class="badge badge-live">CSV Import Ready</span>
+                    <span class="badge badge-soon">API Coming Soon</span>
+                  </div>
                 </div>
                 <div class="csv-tile">
                   <strong>Yardi</strong>
-                  <p>Seamless CSV import of unit lists, tenant rosters, and vendor directories.</p>
-                  <span class="badge badge-soon">API Compatibility Coming Soon</span>
+                  <div class="csv-badges">
+                    <span class="badge badge-live">CSV Import Ready</span>
+                    <span class="badge badge-soon">API Coming Soon</span>
+                  </div>
                 </div>
                 <div class="csv-tile">
                   <strong>Buildium</strong>
-                  <p>Seamless CSV import of unit lists, tenant rosters, and vendor directories.</p>
-                  <span class="badge badge-soon">API Compatibility Coming Soon</span>
+                  <div class="csv-badges">
+                    <span class="badge badge-live">CSV Import Ready</span>
+                    <span class="badge badge-soon">API Coming Soon</span>
+                  </div>
                 </div>
                 <div class="csv-tile">
                   <strong>DoorLoop</strong>
-                  <p>Seamless CSV import of unit lists, tenant rosters, and vendor directories.</p>
-                  <span class="badge badge-soon">API Compatibility Coming Soon</span>
+                  <div class="csv-badges">
+                    <span class="badge badge-live">CSV Import Ready</span>
+                    <span class="badge badge-soon">API Coming Soon</span>
+                  </div>
                 </div>
                 <div class="csv-tile">
                   <strong>Rent Manager</strong>
-                  <p>Seamless CSV import of unit lists, tenant rosters, and vendor directories.</p>
-                  <span class="badge badge-soon">API Compatibility Coming Soon</span>
+                  <div class="csv-badges">
+                    <span class="badge badge-live">CSV Import Ready</span>
+                    <span class="badge badge-soon">API Coming Soon</span>
+                  </div>
                 </div>
               </div>
             </article>
@@ -1064,8 +1079,9 @@
             <div class="field"><label for="wt-units">Units / doors managed</label><input id="wt-units" name="units" inputmode="numeric" placeholder="e.g. 250" /></div>
           </div>
           <div class="field"><label for="wt-time">Best time for a 10-minute walkthrough</label><input id="wt-time" name="time" placeholder="e.g. Tue or Thu morning, Eastern" /></div>
-          <p class="modal-note">Submitting opens your email app addressed to support@keyauditpro.com with these details filled in.</p>
+          <p class="modal-note">Submitting opens your email app addressed to support@keyauditpro.com. No mail app configured? Use Copy Email Details and paste it into Gmail or Outlook.</p>
           <button type="submit" class="btn btn-primary">Request Walkthrough</button>
+          <button type="button" class="btn btn-outline" data-copy-details>Copy Email Details</button>
           <p class="lead-success" data-form-success hidden></p>
         </form>
       </div>
@@ -1101,8 +1117,9 @@
             </select>
           </div>
           <div class="field"><label for="cb-notes">Notes (optional)</label><textarea id="cb-notes" name="notes" placeholder="Billing address, PO number, ACH contact, or plan size"></textarea></div>
-          <p class="modal-note">Submitting opens your email app addressed to support@keyauditpro.com with these details filled in.</p>
+          <p class="modal-note">Submitting opens your email app addressed to support@keyauditpro.com. No mail app configured? Use Copy Email Details and paste it into Gmail or Outlook.</p>
           <button type="submit" class="btn btn-primary">Send Request</button>
+          <button type="button" class="btn btn-outline" data-copy-details>Copy Email Details</button>
           <p class="lead-success" data-form-success hidden></p>
         </form>
       </div>
@@ -1176,41 +1193,90 @@
         window.location.href = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       }
 
-      document.querySelectorAll('[data-mailto-form]').forEach((form) => {
-        form.addEventListener('submit', (event) => {
-          event.preventDefault();
-          if (!form.reportValidity()) return;
-          const data = new FormData(form);
-          const kind = form.getAttribute('data-mailto-form');
-          const get = (key) => String(data.get(key) || '').trim();
-          let subject = '';
-          let bodyLines = [];
-          if (kind === 'walkthrough') {
-            subject = '10-min KeyAudit Pro walkthrough request';
-            bodyLines = [
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch {}
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      function buildMailtoRequest(form) {
+        const data = new FormData(form);
+        const kind = form.getAttribute('data-mailto-form');
+        const get = (key) => String(data.get(key) || '').trim();
+        if (kind === 'walkthrough') {
+          return {
+            subject: '10-min KeyAudit Pro walkthrough request',
+            body: [
               'Name: ' + get('name'),
               'Company: ' + get('company'),
               'Email: ' + get('email'),
               'Units / doors: ' + get('units'),
               'Best time: ' + get('time'),
-            ];
-          } else {
-            subject = 'KeyAudit Pro corporate billing request';
-            bodyLines = [
-              'Name: ' + get('name'),
-              'Company: ' + get('company'),
-              'Email: ' + get('email'),
-              'Units / doors: ' + get('units'),
-              'Needed: ' + get('need'),
-              'Notes: ' + get('notes'),
-            ];
-          }
-          openMailto(subject, bodyLines.join('\n'));
-          const success = form.querySelector('[data-form-success]');
+            ].join('\n'),
+          };
+        }
+        return {
+          subject: 'KeyAudit Pro corporate billing request',
+          body: [
+            'Name: ' + get('name'),
+            'Company: ' + get('company'),
+            'Email: ' + get('email'),
+            'Units / doors: ' + get('units'),
+            'Needed: ' + get('need'),
+            'Notes: ' + get('notes'),
+          ].join('\n'),
+        };
+      }
+
+      document.querySelectorAll('[data-mailto-form]').forEach((form) => {
+        const success = form.querySelector('[data-form-success]');
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          const { subject, body } = buildMailtoRequest(form);
+          openMailto(subject, body);
           if (success) {
-            success.textContent = 'Thanks! Your email app should open addressed to ' + supportEmail + '. If it did not, email us directly and we will reply within one business day.';
+            success.textContent = 'Thanks! Your email app should open addressed to ' + supportEmail + '. If no mail app opened, click Copy Email Details and paste the message into Gmail or Outlook — or email us directly.';
             success.hidden = false;
           }
+        });
+
+        form.querySelectorAll('[data-copy-details]').forEach((button) => {
+          const original = button.textContent;
+          button.addEventListener('click', async () => {
+            if (!form.reportValidity()) return;
+            const { subject, body } = buildMailtoRequest(form);
+            const text = 'To: ' + supportEmail + '\nSubject: ' + subject + '\n\n' + body;
+            const copied = await copyText(text);
+            button.textContent = copied ? 'Copied — paste into Gmail or Outlook' : 'Could not copy — email ' + supportEmail;
+            if (success) {
+              success.textContent = copied
+                ? 'Email details copied to your clipboard. Paste them into a new message and send — we reply within one business day.'
+                : 'Clipboard is unavailable in this browser. Please email ' + supportEmail + ' directly.';
+              success.hidden = false;
+            }
+            window.setTimeout(() => {
+              button.textContent = original;
+            }, 3000);
+          });
         });
       });
 
