@@ -298,8 +298,7 @@
           const lanSync = data.lanSyncExpiresAt
             ? ' LAN Sync is active until ' + new Date(data.lanSyncExpiresAt).toLocaleDateString() + '.'
             : '';
-          const doorloop = data.doorloopSync ? ' DoorLoop sync is unlocked.' : '';
-          setStatus('License ready for ' + data.company + '.' + expires + lanSync + doorloop + ' Copy the key and apply it in KeyAudit Pro.', 'success');
+          setStatus('License ready for ' + data.company + '.' + expires + lanSync + ' Copy the key and apply it in KeyAudit Pro.', 'success');
           copyButton.focus();
         } catch (error) {
           setStatus(error instanceof Error ? error.message : 'That license could not be issued.', 'error');
