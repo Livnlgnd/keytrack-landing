@@ -590,6 +590,8 @@
       .job-file-hint { margin-top: 0.3rem; font-size: 0.72rem; line-height: 1.45; color: var(--muted-2); }
       .job-file-hint.is-set { color: var(--emerald-dark); font-weight: 700; }
       .job-file-hint.is-error { color: var(--rose-ink); font-weight: 600; }
+      .job-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      .job-apply-form .btn-primary:disabled { opacity: 0.7; cursor: wait; }
       .job-name-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
       .job-apply-form .btn-primary { width: 100%; padding: 0.82rem 1rem; font-size: 0.92rem; border-radius: 0.8rem; }
       .job-error { font-size: 0.78rem; font-weight: 600; color: var(--rose-ink); }
@@ -935,7 +937,11 @@
                   <div class="job-field">
                     <label for="job-resume">Resume / CV <span class="job-optional">(optional)</span></label>
                     <input id="job-resume" name="resume" type="file" accept=".pdf,.doc,.docx,.txt,.rtf,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/rtf,application/vnd.oasis.opendocument.text" />
-                    <p class="job-file-hint" id="job-resume-hint">PDF, DOC, DOCX, TXT, RTF or ODT · up to 5 MB. Attach the file to the email before sending.</p>
+                    <p class="job-file-hint" id="job-resume-hint">PDF, DOC, DOCX, TXT, RTF or ODT · up to 5 MB. Sent with your application.</p>
+                  </div>
+                  <div class="job-hp" aria-hidden="true">
+                    <label for="job-company">Company</label>
+                    <input id="job-company" name="company" tabindex="-1" autocomplete="off" />
                   </div>
                   <p class="job-error" id="job-error" role="alert" hidden></p>
                   <button type="submit" class="btn btn-primary">Submit Application</button>
@@ -1042,7 +1048,8 @@
 
     <script>
       const careersEmail = 'careers@keyauditpro.com';
-      const DEFAULT_RESUME_HINT = 'PDF, DOC, DOCX, TXT, RTF or ODT · up to 5 MB. Attach the file to the email before sending.';
+      const CAREERS_ENDPOINT = 'https://keyaudit-careers.joshua-c77.workers.dev';
+      const DEFAULT_RESUME_HINT = 'PDF, DOC, DOCX, TXT, RTF or ODT · up to 5 MB. Sent with your application.';
       const RESUME_EXTENSIONS = ['pdf', 'doc', 'docx', 'txt', 'rtf', 'odt'];
       const RESUME_MAX_BYTES = 5 * 1024 * 1024;
 
@@ -1344,7 +1351,7 @@
           return;
         }
         if (file) {
-          setResumeHint('Selected: ' + file.name + ' (' + formatFileSize(file.size) + '). Attach this file to the email before sending.', 'set');
+          setResumeHint('Selected: ' + file.name + ' (' + formatFileSize(file.size) + '). Will be sent with your application.', 'set');
         } else {
           setResumeHint(DEFAULT_RESUME_HINT, '');
         }
@@ -1367,6 +1374,10 @@
         return {
           firstName,
           lastName,
+          email,
+          phone,
+          locationValue,
+          background,
           resume,
           subject: 'Application: ' + job.title + ' (' + job.id + ') — ' + firstName + ' ' + lastName,
           body: [
@@ -1396,18 +1407,68 @@
         return true;
       }
 
-      document.getElementById('job-apply-form')?.addEventListener('submit', (event) => {
+      document.getElementById('job-apply-form')?.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!validateApplication()) return;
-        const app = buildApplication();
-        window.location.href = 'mailto:' + careersEmail + '?subject=' + encodeURIComponent(app.subject) + '&body=' + encodeURIComponent(app.body);
-        const attachNote = app.resume
-          ? ' <strong>Attach your resume file “' + escapeHtml(app.resume.name) + '”</strong> to that email before sending.'
-          : '';
+        const form = event.currentTarget;
+        const button = form.querySelector('button[type="submit"]');
         const success = document.getElementById('job-success');
-        if (success) {
-          success.innerHTML = 'Thanks, ' + escapeHtml(app.firstName) + '! Your email app should open addressed to <strong>' + careersEmail + '</strong> with your application.' + attachNote + ' If no mail app opened, use <strong>Copy Application Email</strong>, paste it into Gmail or Outlook, and send it to ' + careersEmail + '.';
-          success.hidden = false;
+        const error = document.getElementById('job-error');
+        const job = JOBS[currentJobId];
+        const app = buildApplication();
+        const originalLabel = button ? button.textContent : '';
+
+        if (success) success.hidden = true;
+        if (error) error.hidden = true;
+        if (button) {
+          button.disabled = true;
+          button.textContent = 'Sending application…';
+        }
+
+        const payload = new FormData();
+        payload.set('roleId', job.id);
+        payload.set('firstName', app.firstName);
+        payload.set('lastName', app.lastName);
+        payload.set('email', app.email);
+        payload.set('phone', app.phone);
+        payload.set('location', app.locationValue);
+        payload.set('background', app.background);
+        payload.set('company', String(document.getElementById('job-company')?.value || ''));
+        if (app.resume) payload.set('resume', app.resume, app.resume.name);
+
+        try {
+          const response = await fetch(CAREERS_ENDPOINT, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: payload,
+          });
+          let result = {};
+          try {
+            result = await response.json();
+          } catch {
+            result = {};
+          }
+          if (!response.ok) {
+            throw new Error(result.error || 'Your application could not be sent.');
+          }
+          form.reset();
+          setResumeHint(DEFAULT_RESUME_HINT, '');
+          if (success) {
+            success.innerHTML = 'Thanks, ' + escapeHtml(app.firstName) + '! Your application for <strong>' + escapeHtml(job.title) + '</strong> has been sent to <strong>' + careersEmail + '</strong>' + (app.resume ? ' with your resume attached' : '') + '. We review every application personally and reply within two business days.';
+            success.hidden = false;
+          }
+        } catch (err) {
+          if (error) {
+            const detail = err && err.message ? err.message + ' ' : '';
+            const attachNote = app.resume ? ' Attach your resume file (' + app.resume.name + ') before sending.' : '';
+            error.textContent = detail + 'If this keeps happening, use Copy Application Email or email ' + careersEmail + ' directly.' + attachNote;
+            error.hidden = false;
+          }
+        } finally {
+          if (button) {
+            button.disabled = false;
+            button.textContent = originalLabel;
+          }
         }
       });
 
