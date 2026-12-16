@@ -583,6 +583,13 @@
       .job-field input, .job-field textarea { width: 100%; border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.65rem 0.75rem; font-size: 0.88rem; color: var(--ink); background: #fff; outline: none; }
       .job-field input:focus, .job-field textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12); }
       .job-field textarea { min-height: 5.5rem; resize: vertical; }
+      .job-field input[type="file"] { padding: 0.4rem 0.45rem; font-size: 0.76rem; line-height: 1.3; cursor: pointer; }
+      .job-field input[type="file"]::file-selector-button { margin-right: 0.55rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg-soft); color: var(--ink); padding: 0.4rem 0.6rem; font: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+      .job-field input[type="file"]::file-selector-button:hover { background: #eef2f7; }
+      .job-optional { font-weight: 600; color: var(--muted-2); }
+      .job-file-hint { margin-top: 0.3rem; font-size: 0.72rem; line-height: 1.45; color: var(--muted-2); }
+      .job-file-hint.is-set { color: var(--emerald-dark); font-weight: 700; }
+      .job-file-hint.is-error { color: var(--rose-ink); font-weight: 600; }
       .job-name-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
       .job-apply-form .btn-primary { width: 100%; padding: 0.82rem 1rem; font-size: 0.92rem; border-radius: 0.8rem; }
       .job-error { font-size: 0.78rem; font-weight: 600; color: var(--rose-ink); }
@@ -863,7 +870,7 @@
             </article>
           </div>
 
-          <p class="jobs-footnote">Not sure which role fits? Email <a href="mailto:support@keyauditpro.com">support@keyauditpro.com</a> and tell us about your network.</p>
+          <p class="jobs-footnote">Not sure which role fits? Email <a href="mailto:careers@keyauditpro.com">careers@keyauditpro.com</a> and tell us about your network.</p>
         </div>
       </section>
 
@@ -875,7 +882,7 @@
           <p class="section-lead">Every role page includes the full description, compensation structure, and an Apply Now form. We review each application personally and reply within two business days.</p>
           <div class="hero-ctas" style="justify-content: center;">
             <a href="#open-roles" class="btn btn-primary">Explore Open Roles</a>
-            <a href="mailto:support@keyauditpro.com" class="text-link">Or email support@keyauditpro.com <span aria-hidden="true">→</span></a>
+            <a href="mailto:careers@keyauditpro.com" class="text-link">Or email careers@keyauditpro.com <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -925,6 +932,11 @@
                     <label for="job-background">Brief Summary of Sales Background or Network *</label>
                     <textarea id="job-background" name="background" rows="3" required placeholder="Industries, deal sizes, and the operators in your network."></textarea>
                   </div>
+                  <div class="job-field">
+                    <label for="job-resume">Resume / CV <span class="job-optional">(optional)</span></label>
+                    <input id="job-resume" name="resume" type="file" accept=".pdf,.doc,.docx,.txt,.rtf,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/rtf,application/vnd.oasis.opendocument.text" />
+                    <p class="job-file-hint" id="job-resume-hint">PDF, DOC, DOCX, TXT, RTF or ODT · up to 5 MB. Attach the file to the email before sending.</p>
+                  </div>
                   <p class="job-error" id="job-error" role="alert" hidden></p>
                   <button type="submit" class="btn btn-primary">Submit Application</button>
                 </form>
@@ -932,7 +944,7 @@
                 <div class="job-apply-fallback">
                   <div class="job-apply-fallback-row">
                     <button type="button" class="job-link-btn" id="job-copy-email">Copy Application Email</button>
-                    <span>or email <button type="button" class="job-link-btn" id="job-copy-address">support@keyauditpro.com</button></span>
+                    <span>or email <button type="button" class="job-link-btn" id="job-copy-address">careers@keyauditpro.com</button></span>
                   </div>
                 </div>
                 <p class="job-success" id="job-success" role="status" hidden></p>
@@ -1029,7 +1041,10 @@
     </footer>
 
     <script>
-      const supportEmail = 'support@keyauditpro.com';
+      const careersEmail = 'careers@keyauditpro.com';
+      const DEFAULT_RESUME_HINT = 'PDF, DOC, DOCX, TXT, RTF or ODT · up to 5 MB. Attach the file to the email before sending.';
+      const RESUME_EXTENSIONS = ['pdf', 'doc', 'docx', 'txt', 'rtf', 'odt'];
+      const RESUME_MAX_BYTES = 5 * 1024 * 1024;
 
       const JOBS = {
         'kap-101': {
@@ -1245,6 +1260,7 @@
         // Reset apply form state when switching jobs
         const form = document.getElementById('job-apply-form');
         form?.reset();
+        setResumeHint(DEFAULT_RESUME_HINT, '');
         const error = document.getElementById('job-error');
         if (error) error.hidden = true;
         const success = document.getElementById('job-success');
@@ -1283,6 +1299,57 @@
 
       window.addEventListener('hashchange', showView);
 
+      function formatFileSize(bytes) {
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1).replace(/\.0$/, '') + ' MB';
+        if (bytes >= 1024) return Math.round(bytes / 1024) + ' KB';
+        return bytes + ' B';
+      }
+
+      function getResumeFile() {
+        const input = document.getElementById('job-resume');
+        return input && input.files && input.files[0] ? input.files[0] : null;
+      }
+
+      function resumeExtension(name) {
+        const parts = String(name || '').toLowerCase().split('.');
+        return parts.length > 1 ? parts.pop() : '';
+      }
+
+      function validateResumeFile(file) {
+        if (!file) return '';
+        if (!RESUME_EXTENSIONS.includes(resumeExtension(file.name))) {
+          return 'That file type is not supported. Upload a PDF, DOC, DOCX, TXT, RTF, or ODT file.';
+        }
+        if (file.size > RESUME_MAX_BYTES) {
+          return 'That file is larger than 5 MB. Please upload a smaller resume file.';
+        }
+        return '';
+      }
+
+      function setResumeHint(text, state) {
+        const hint = document.getElementById('job-resume-hint');
+        if (!hint) return;
+        hint.textContent = text;
+        hint.classList.toggle('is-set', state === 'set');
+        hint.classList.toggle('is-error', state === 'error');
+      }
+
+      document.getElementById('job-resume')?.addEventListener('change', () => {
+        const input = document.getElementById('job-resume');
+        const file = getResumeFile();
+        const problem = validateResumeFile(file);
+        if (problem) {
+          input.value = '';
+          setResumeHint(problem, 'error');
+          return;
+        }
+        if (file) {
+          setResumeHint('Selected: ' + file.name + ' (' + formatFileSize(file.size) + '). Attach this file to the email before sending.', 'set');
+        } else {
+          setResumeHint(DEFAULT_RESUME_HINT, '');
+        }
+      });
+
       function buildApplication() {
         const form = document.getElementById('job-apply-form');
         const job = JOBS[currentJobId];
@@ -1293,9 +1360,14 @@
         const phone = get('phone');
         const locationValue = get('location');
         const background = get('background');
+        const resume = getResumeFile();
+        const resumeNote = resume
+          ? resume.name + ' (' + formatFileSize(resume.size) + ') — attach this file to the email before sending.'
+          : 'Not attached (optional)';
         return {
           firstName,
           lastName,
+          resume,
           subject: 'Application: ' + job.title + ' (' + job.id + ') — ' + firstName + ' ' + lastName,
           body: [
             'Role: ' + job.title + ' (' + job.id + ')',
@@ -1305,6 +1377,7 @@
             'Phone: ' + (phone || '(not provided)'),
             'City & State / Territory: ' + locationValue,
             'Brief Summary of Sales Background or Network: ' + background,
+            'Resume / CV: ' + resumeNote,
           ].join('\n'),
         };
       }
@@ -1327,10 +1400,13 @@
         event.preventDefault();
         if (!validateApplication()) return;
         const app = buildApplication();
-        window.location.href = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent(app.subject) + '&body=' + encodeURIComponent(app.body);
+        window.location.href = 'mailto:' + careersEmail + '?subject=' + encodeURIComponent(app.subject) + '&body=' + encodeURIComponent(app.body);
+        const attachNote = app.resume
+          ? ' <strong>Attach your resume file “' + escapeHtml(app.resume.name) + '”</strong> to that email before sending.'
+          : '';
         const success = document.getElementById('job-success');
         if (success) {
-          success.innerHTML = 'Thanks, ' + escapeHtml(app.firstName) + '! Your email app should open addressed to <strong>' + supportEmail + '</strong> with your application. If no mail app opened, use <strong>Copy Application Email</strong> and paste it into Gmail or Outlook — or email us directly.';
+          success.innerHTML = 'Thanks, ' + escapeHtml(app.firstName) + '! Your email app should open addressed to <strong>' + careersEmail + '</strong> with your application.' + attachNote + ' If no mail app opened, use <strong>Copy Application Email</strong>, paste it into Gmail or Outlook, and send it to ' + careersEmail + '.';
           success.hidden = false;
         }
       });
@@ -1338,25 +1414,26 @@
       document.getElementById('job-copy-email')?.addEventListener('click', async () => {
         if (!validateApplication()) return;
         const app = buildApplication();
-        const text = 'To: ' + supportEmail + '\nSubject: ' + app.subject + '\n\n' + app.body;
+        const text = 'To: ' + careersEmail + '\nSubject: ' + app.subject + '\n\n' + app.body;
         const button = document.getElementById('job-copy-email');
         const copied = await copyText(text);
         const original = button.dataset.label || button.textContent;
         button.dataset.label = original;
-        button.textContent = copied ? 'Copied — paste into Gmail or Outlook' : 'Could not copy — email us directly';
+        button.textContent = copied ? (app.resume ? 'Copied — attach resume & send' : 'Copied — paste into Gmail or Outlook') : 'Could not copy — email us directly';
         window.setTimeout(() => { button.textContent = original; }, 3000);
         const success = document.getElementById('job-success');
         if (success) {
+          const attachNote = app.resume ? ' Attach your resume file (' + app.resume.name + ') to the message before sending.' : '';
           success.textContent = copied
-            ? 'Application email copied to your clipboard. Paste it into a new message and send to ' + supportEmail + ' — we reply within two business days.'
-            : 'Clipboard is unavailable in this browser. Please email ' + supportEmail + ' directly.';
+            ? 'Application email copied to your clipboard. Paste it into a new message and send it to ' + careersEmail + '.' + attachNote + ' We reply within two business days.'
+            : 'Clipboard is unavailable in this browser. Please email ' + careersEmail + ' directly.';
           success.hidden = false;
         }
       });
 
       document.getElementById('job-copy-address')?.addEventListener('click', async () => {
         const button = document.getElementById('job-copy-address');
-        const copied = await copyText(supportEmail);
+        const copied = await copyText(careersEmail);
         const original = button.dataset.label || button.textContent;
         button.dataset.label = original;
         button.textContent = copied ? 'Copied ✓' : 'Copy failed';
