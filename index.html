@@ -8,7 +8,7 @@
     <title>KeyAudit Pro — Physical Key Auditing for Property Managers | Vybelive LLC</title>
     <meta
       name="description"
-      content="Offline-first physical key auditing, QR tag printing, and vendor key-checkout tracking for residential and multifamily property managers. One-time perpetual license — no recurring SaaS fees."
+      content="Offline-first physical key auditing, QR tag printing, and vendor key-checkout tracking for property managers and dealerships. One-time core license with no required monthly fees."
     />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="theme-color" content="#FFFFFF" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="KeyAudit Pro — Physical Key Auditing for Property Managers" />
     <meta
       name="twitter:description"
-      content="Offline-first physical key auditing, QR tag printing, and vendor key-checkout tracking. One-time perpetual license — no recurring SaaS fees."
+      content="Offline-first physical key auditing, QR tag printing, and vendor key-checkout tracking. One-time core license with no required monthly fees."
     />
     <meta name="twitter:image" content="https://keyauditpro.com/assets/og-keyauditpro.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,7 +75,7 @@
               {
                 "@type": "Question",
                 "name": "Does KeyAudit Pro work offline?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. The core key tracking and custody workflow runs on the local device. Optional add-ons cover encrypted cloud backup and local-network LAN sync." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. The core key tracking and custody workflow runs on the local device, so you can scan, check out, and audit keys without an internet connection. The app does periodically contact the license service over HTTPS to validate the license (license fingerprint, random device ID, platform, app version, and timestamps); that check does not upload your key records. Optional add-ons cover encrypted cloud backup and local-network LAN sync." }
               },
               {
                 "@type": "Question",
@@ -85,7 +85,22 @@
               {
                 "@type": "Question",
                 "name": "How much does KeyAudit Pro cost?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Core licenses start at $500 one-time for up to 100 apartment units or 100 dealership vehicles. Larger tiers are $1,900 for 500 units and $3,150 for 1,000 units. A 14-day free trial supports 50 units or 5 dealership vehicles." }
+                "acceptedAnswer": { "@type": "Answer", "text": "The $500 one-time Starter license covers up to 100 apartment units or a dealership with up to 100 vehicles. Apartment tiers are $1,900 for up to 500 apartment units and $3,150 for up to 1,000 apartment units. A 14-day free trial supports up to 50 apartment units or 5 dealership vehicles. Optional Cloud Backup ($20/month or $200/year) and LAN Sync ($15/month or $150/year) are separate recurring subscriptions, cancel anytime." }
+              },
+              {
+                "@type": "Question",
+                "name": "Are there recurring fees?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Not for the core license. The desktop license is a one-time purchase with no required monthly fees. Cloud Backup ($20/month or $200/year) and LAN Sync ($15/month or $150/year) are optional recurring subscriptions that renew until canceled; they are not required to use the app." }
+              },
+              {
+                "@type": "Question",
+                "name": "What is your refund policy?",
+                "acceptedAnswer": { "@type": "Answer", "text": "One-time licenses and subscriptions are non-refundable except where required by law, and we do not offer a money-back refund window. Use the 14-day free trial to evaluate KeyAudit Pro before buying. If you believe you were charged in error or were charged after canceling, email billing@keyauditpro.com and we will correct verified billing errors." }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I keep my trial data?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Trial data is stored on your device. If you purchase a license and continue using the same local workspace, your trial records remain there, but we do not guarantee trial data is preserved indefinitely. Export a backup before the trial ends if you need a guaranteed copy." }
               },
               {
                 "@type": "Question",
@@ -397,6 +412,13 @@
       .price-card .card-action { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
       .pricing-note { margin-top: 1rem; font-size: 0.78rem; color: var(--muted-2); text-align: center; }
       .pricing-note a { color: var(--emerald-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.pricing-disclosures { margin-top: 1.5rem; background: var(--bg-soft, #f8fafc); border: 1px solid var(--line); border-radius: 1.35rem; padding: 1.35rem 1.5rem; }
+.pricing-disclosures h3 { font-size: 0.95rem; font-weight: 900; letter-spacing: -0.01em; color: var(--ink-strong); }
+.pricing-disclosures ul { margin: 0.75rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+.pricing-disclosures li { position: relative; padding-left: 1rem; font-size: 0.8rem; line-height: 1.62; color: var(--muted); }
+.pricing-disclosures li::before { content: "•"; position: absolute; left: 0; color: var(--emerald-dark); font-weight: 900; }
+.pricing-disclosures strong { color: var(--ink-strong); font-weight: 800; }
+.pricing-disclosures a { color: var(--emerald-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
       .corporate-banner { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; justify-content: space-between; background: linear-gradient(120deg, #06281f, #0b3b2e 55%, #0f5a43); color: #fff; border-radius: var(--radius-2xl); padding: 1.6rem 1.75rem; box-shadow: 0 30px 60px -35px rgba(6, 40, 31, 0.7); }
       @media (min-width: 800px) { .corporate-banner { flex-direction: row; align-items: center; padding: 1.8rem 2rem; } }
       .corporate-banner h3 { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; }
@@ -516,23 +538,24 @@
             <h1 id="hero-heading">Audit 500 Keys in 10 Minutes. <span class="accent">Never Lose a Vendor Key Again.</span></h1>
             <p class="hero-sub">
               Offline-first physical key auditing, QR tag printing, and vendor key-checkout tracking for
-              residential and multifamily property managers. One-time perpetual license—no recurring SaaS fees.
+              residential and multifamily property managers and dealerships. One-time core license with
+              no required monthly fees; optional Cloud Backup and LAN Sync add-ons are available.
             </p>
 
             <div class="hero-ctas">
               <a href="#download" class="btn btn-primary">Start 14-Day Free Trial</a>
               <button type="button" class="btn btn-outline" data-open-modal="walkthrough">Book a 10-Min Walkthrough</button>
             </div>
-            <p class="hero-cta-note">Up to 50 units · No credit card required</p>
+            <p class="hero-cta-note">Free 14-day trial: up to 50 apartment units or 5 dealership vehicles · No credit card required</p>
 
             <div class="hero-trust" aria-label="KeyAudit Pro highlights">
               <span class="trust-badge">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M7 7.5h10M7 16.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-                One-Time License (No Monthly Fees)
+                One-Time Core License (No Required Monthly Fees)
               </span>
               <span class="trust-badge">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="2" /><path d="M9 20h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-                100% Offline-First Desktop + iOS
+                Offline-First Desktop + iOS
               </span>
               <span class="trust-badge">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 12a4 4 0 0 1 4-4h2M16 12a4 4 0 0 1-4 4h-2M9 10h6M9 14h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
@@ -748,7 +771,7 @@
                 <tbody>
                   <tr>
                     <th scope="row">Upfront cost</th>
-                    <td class="kap">$500 one-time license (up to 100 units) — no recurring SaaS fees</td>
+                    <td class="kap">$500 one-time license (up to 100 apartment units or 100 vehicles) — no required monthly fees</td>
                     <td>$5,000–$15,000+ per cabinet, plus installation</td>
                     <td>“Free” — costs hide in lost time and errors</td>
                   </tr>
@@ -766,7 +789,7 @@
                   </tr>
                   <tr>
                     <th scope="row">Offline-first</th>
-                    <td class="kap">100% offline desktop + iOS; your data stays on your device</td>
+                    <td class="kap">Offline-first desktop + iOS; key records stay on your device; periodic online license check (no key records sent)</td>
                     <td>Depends on cabinet power, network, and vendor software</td>
                     <td>Works offline — with zero search or alerts</td>
                   </tr>
@@ -778,7 +801,7 @@
                   </tr>
                   <tr>
                     <th scope="row">Maintenance &amp; lock-in</th>
-                    <td class="kap">No maintenance contracts; one-time perpetual license</td>
+                    <td class="kap">No maintenance contracts; one-time, non-expiring license key</td>
                     <td>Maintenance contracts, firmware lock-in, fob replacement fees</td>
                     <td>High re-keying liability when logs are incomplete</td>
                   </tr>
@@ -795,21 +818,22 @@
         <div class="container">
           <div class="section-head-center">
             <p class="eyebrow">Transparent pricing</p>
-            <h2 class="section-title" id="pricing-heading">One-time perpetual licenses. No monthly SaaS fees.</h2>
-            <p class="section-lead">Every plan includes the offline desktop app, bulk QR tag printing, vendor key-checkout tracking, overdue alerts, and local audit history. Start with a 14-day free trial for up to 50 units.</p>
+            <h2 class="section-title" id="pricing-heading">One-time licenses. No required monthly fees.</h2>
+            <p class="section-lead">Every plan includes the offline-first desktop app, bulk QR tag printing, vendor key-checkout tracking, overdue alerts, and local audit history. Start with a 14-day free trial for up to 50 apartment units or 5 dealership vehicles. Core licenses are one-time purchases; optional Cloud Backup and LAN Sync add-ons are recurring subscriptions.</p>
           </div>
 
           <div class="pricing-grid">
             <article class="price-card">
               <div class="plan-top"><span class="plan-name">Free Trial</span><span class="plan-tag">14 days</span></div>
               <div class="price-amount">$0</div>
-              <div class="price-terms">Up to 50 units</div>
-              <p class="price-desc">Try the full custody workflow on a sample or imported portfolio before you buy.</p>
+              <div class="price-terms">Up to 50 apartment units or 5 dealership vehicles</div>
+              <p class="price-desc">Try the full custody workflow on a sample or imported portfolio before you buy. Trial data stays on your device; export a backup before the trial ends.</p>
               <ul class="price-list">
-                <li>Up to 50 units or 5 dealership vehicles</li>
+                <li>Up to 50 apartment units or 5 dealership vehicles</li>
                 <li>QR tag printing and scanning</li>
                 <li>Vendor checkout tracking and overdue alerts</li>
                 <li>Windows and macOS desktop app</li>
+                <li>Trial data stored locally on your device</li>
               </ul>
               <div class="card-action"><a href="#download" class="btn btn-outline">Download Free Trial</a></div>
             </article>
@@ -817,13 +841,13 @@
             <article class="price-card">
               <div class="plan-top"><span class="plan-name">Starter / Core</span></div>
               <div class="price-amount">$500 <small>one-time</small></div>
-              <div class="price-terms">Up to 100 units</div>
-              <p class="price-desc">For single-property leasing offices that want an auditable key board without a subscription.</p>
+              <div class="price-terms">Up to 100 apartment units or 100 dealership vehicles</div>
+              <p class="price-desc">For single-property leasing offices and dealerships that want an auditable key board without a subscription.</p>
               <ul class="price-list">
                 <li>Everything in the free trial</li>
-                <li>Up to 100 apartment units</li>
-                <li>One-time perpetual license key</li>
-                <li>No recurring SaaS fees</li>
+                <li>Up to 100 apartment units or 100 dealership vehicles</li>
+                <li>One-time license key — does not expire</li>
+                <li>No required monthly fees for the core license</li>
               </ul>
               <div class="card-action"><a href="#pricing" data-checkout="apt100" class="btn btn-primary">Buy Starter — $500</a></div>
             </article>
@@ -831,13 +855,13 @@
             <article class="price-card featured">
               <div class="plan-top"><span class="plan-name">Pro</span><span class="plan-tag">Most popular</span></div>
               <div class="price-amount">$1,900 <small>one-time</small></div>
-              <div class="price-terms">Up to 500 units</div>
+              <div class="price-terms">Up to 500 apartment units</div>
               <p class="price-desc">Built for growing multifamily portfolios with multiple buildings and vendors.</p>
               <ul class="price-list">
                 <li>Everything in Starter</li>
                 <li>Up to 500 apartment units</li>
                 <li>Multi-property and team roles</li>
-                <li>One-time perpetual license key</li>
+                <li>One-time license key — does not expire</li>
               </ul>
               <div class="card-action"><a href="#pricing" data-checkout="apt500" class="btn btn-primary">Buy Pro — $1,900</a></div>
             </article>
@@ -845,13 +869,14 @@
             <article class="price-card">
               <div class="plan-top"><span class="plan-name">Portfolio / Enterprise</span></div>
               <div class="price-amount">$3,150 <small>one-time</small></div>
-              <div class="price-terms">Up to 1,000 units</div>
+              <div class="price-terms">Up to 1,000 apartment units</div>
               <p class="price-desc">For multi-building portfolios and operators who need corporate billing or custom terms.</p>
               <ul class="price-list">
                 <li>Everything in Pro</li>
                 <li>Up to 1,000 apartment units</li>
+                <li>One-time license key — does not expire</li>
                 <li>Corporate invoicing and W-9 available</li>
-                <li>Custom pricing above 1,000 units</li>
+                <li>Custom pricing above 1,000 apartment units</li>
               </ul>
               <div class="card-action">
                 <a href="#pricing" data-checkout="apt1000" class="btn btn-primary">Buy Portfolio — $3,150</a>
@@ -860,7 +885,19 @@
             </article>
           </div>
 
-          <p class="pricing-note">Dealership key control? <a href="#pricing" data-checkout="dealer100">Buy a 100-vehicle dealership license for $500 one-time</a>. Optional add-ons: <a href="add-ons.html">Cloud Backup and LAN Sync</a>. Checkout is securely handled by Polar.</p>
+          <p class="pricing-note">Dealership key control? The $500 Starter license covers a dealership with up to 100 vehicles — <a href="#pricing" data-checkout="dealer100">buy the 100-vehicle dealership license for $500 one-time</a>. Optional add-ons (recurring subscriptions, cancel anytime): <a href="add-ons.html">Cloud Backup $20/mo or $200/yr; LAN Sync $15/mo or $150/yr</a>. Checkout is securely handled by Polar.</p>
+
+          <div class="pricing-disclosures" aria-label="License and pricing notes">
+            <h3>License &amp; pricing notes</h3>
+            <ul>
+              <li><strong>One-time core license.</strong> The core license is a one-time purchase. “Perpetual” means your license key does not expire or require renewal. It remains subject to the <a href="terms.html">Terms of Service</a>, including suspension or revocation for fraud, chargeback abuse, unauthorized sharing, or material violations.</li>
+              <li><strong>Optional recurring add-ons.</strong> Cloud Backup ($20/month or $200/year) and LAN Sync ($15/month or $150/year) are optional subscriptions that renew monthly or yearly until canceled. They are not required to use the desktop app.</li>
+              <li><strong>Refunds.</strong> One-time licenses and subscriptions are non-refundable except where required by law, and we do not offer a money-back refund window. Evaluate KeyAudit Pro with the 14-day free trial before purchasing. If you believe you were charged in error or were charged after canceling, email <a href="mailto:billing@keyauditpro.com">billing@keyauditpro.com</a> and we will correct verified billing errors.</li>
+              <li><strong>License check-ins.</strong> The app works offline-first, but it periodically contacts our license service over HTTPS to validate the license (license fingerprint, random device ID, platform, app version, and timestamps). This check does not upload your key records or workspace data; see the <a href="privacy.html">Privacy Policy</a>.</li>
+              <li><strong>Trial data.</strong> Trial data is stored on your device. If you buy a license and continue in the same local workspace, your records remain there, but do not rely on a trial as your only record — export a backup before the trial ends.</li>
+              <li><strong>Prices &amp; updates.</strong> Prices shown at checkout apply to that purchase and may change for future purchases or renewal periods. Updates may be installed automatically unless you disable automatic updates, and may change features or requirements; we do not charge a new license fee for updates to a one-time license you already purchased.</li>
+            </ul>
+          </div>
 
           <div class="corporate-banner">
             <div>
@@ -879,7 +916,7 @@
             <div>
               <p class="eyebrow">Start your free trial</p>
               <h2 id="download-heading">Install KeyAudit Pro and start scanning in minutes.</h2>
-              <p>Free for 14 days — up to 50 units or 5 dealership vehicles. No credit card required. Works offline on Windows and macOS, with the companion phone app for scanning on the floor.</p>
+              <p>Free for 14 days — up to 50 apartment units or 5 dealership vehicles. No credit card required. Works offline-first on Windows and macOS (with a periodic online license check), plus the companion phone app for scanning on the floor.</p>
             </div>
             <div class="download-actions">
               <label class="tos-row">
@@ -918,7 +955,7 @@
             </article>
             <article class="faq-item">
               <h3>Does KeyAudit Pro work offline?</h3>
-              <p>Yes. The core key tracking and custody workflow runs on the local device. Optional add-ons cover encrypted cloud backup and local-network LAN sync.</p>
+              <p>Yes. The core key tracking and custody workflow runs on the local device, so you can scan, check out, and audit keys without an internet connection. The app does periodically contact the license service over HTTPS to validate the license (license fingerprint, random device ID, platform, app version, and timestamps); that check does not upload your key records. Optional add-ons cover encrypted cloud backup and local-network LAN sync.</p>
             </article>
             <article class="faq-item">
               <h3>Is it for property management companies or car dealerships?</h3>
@@ -926,7 +963,19 @@
             </article>
             <article class="faq-item">
               <h3>How much does KeyAudit Pro cost?</h3>
-              <p>Core licenses start at $500 one-time for up to 100 apartment units or 100 dealership vehicles. Larger tiers are $1,900 for 500 units and $3,150 for 1,000 units. A 14-day free trial supports 50 units or 5 dealership vehicles.</p>
+              <p>The $500 one-time Starter license covers up to 100 apartment units or a dealership with up to 100 vehicles. Apartment tiers are $1,900 for up to 500 apartment units and $3,150 for up to 1,000 apartment units. A 14-day free trial supports up to 50 apartment units or 5 dealership vehicles. Optional Cloud Backup ($20/month or $200/year) and LAN Sync ($15/month or $150/year) are separate recurring subscriptions, cancel anytime.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Are there recurring fees?</h3>
+              <p>Not for the core license. The desktop license is a one-time purchase with no required monthly fees. Cloud Backup ($20/month or $200/year) and LAN Sync ($15/month or $150/year) are optional recurring subscriptions that renew until canceled; they are not required to use the app.</p>
+            </article>
+            <article class="faq-item">
+              <h3>What is your refund policy?</h3>
+              <p>One-time licenses and subscriptions are non-refundable except where required by law, and we do not offer a money-back refund window. Use the 14-day free trial to evaluate KeyAudit Pro before buying. If you believe you were charged in error or were charged after canceling, email <a href="mailto:billing@keyauditpro.com" class="font-bold text-emerald-700 underline decoration-emerald-600/40 underline-offset-2">billing@keyauditpro.com</a> and we will correct verified billing errors. See the <a href="terms.html" class="font-bold text-emerald-700 underline decoration-emerald-600/40 underline-offset-2">Terms of Service</a>.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Do I keep my trial data?</h3>
+              <p>Trial data is stored on your device. If you purchase a license and continue using the same local workspace, your trial records remain there, but we do not guarantee trial data is preserved indefinitely. Export a backup before the trial ends if you need a guaranteed copy.</p>
             </article>
             <article class="faq-item">
               <h3>Does it replace our key cabinet or lockbox?</h3>
