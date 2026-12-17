@@ -137,19 +137,25 @@
 
                 scan, check out, and audit keys without an internet connection. The app does
 
-                periodically contact the license service over HTTPS to validate the license (license
+                periodically contact the license service over HTTPS to validate the license; it
 
-                fingerprint, random device ID, platform, app version, and timestamps); that check
+                sends the license key itself (our service stores a SHA-256 fingerprint rather than
 
-                does not upload your key records. Encrypted
+                the raw key), a random device identifier, platform, app version, check-in
+
+                timestamps, and the profile email if one is set in the app. That check does not
+
+                upload your key records. Key records leave your device only if you enable optional
+
+                connected features: encrypted
 
                 <a href="add-ons.html" class="font-bold text-emerald-700 underline decoration-emerald-600/40 underline-offset-2">cloud backup</a>,
 
-                cloud team visibility, and
+                cloud team sync (which sends property records, key records, custody transactions,
 
-                <a href="add-ons.html" class="font-bold text-emerald-700 underline decoration-emerald-600/40 underline-offset-2">LAN sync</a>
+                and device metadata to our license service), and
 
-                are optional connected features.
+                <a href="add-ons.html" class="font-bold text-emerald-700 underline decoration-emerald-600/40 underline-offset-2">LAN sync</a>.
 
               </p>
 

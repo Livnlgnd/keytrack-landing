@@ -164,10 +164,15 @@
             unless you have a lawful basis and appropriate safeguards.
           </p>
           <p class="mt-2">
-            The Service is local-first. We do not operate a central database of your key records.
-            Cloud backup is optional and encrypted before upload. You are responsible for keeping
-            your license key and encryption material secure and for exporting backups before
-            clearing app data, replacing devices, or uninstalling the app.
+            The Service is local-first, and by default your workspace and key records stay on your
+            device. Data leaves your device only when you enable an optional connected feature:
+            Cloud Backup encrypts the backup locally before uploading ciphertext, and cloud team
+            sync sends property records, key records, custody transactions, and device metadata to
+            our license service so authorized owners, regional managers, and property managers can
+            view terminals in the invite hierarchy. Team invitations store the recipient details
+            described in our Privacy Policy. You are responsible for keeping your license key and
+            encryption material secure and for exporting backups before clearing app data,
+            replacing devices, or uninstalling the app.
           </p>
         </section>
 
@@ -240,15 +245,18 @@
             or rotation. Replacement may require verification of ownership.
           </p>
           <p class="mt-2">
-            The app may periodically report a license fingerprint, random device identifier,
-            platform, app version, and timestamps to our license service over HTTPS so we can
-            validate the license, detect unauthorized sharing, and enforce these Terms. This
-            license check does not upload your key records or workspace data; those leave your
-            device only if you enable an optional connected feature such as Cloud Backup or cloud
-            team sync, as described in our Privacy Policy. A suspended or revoked license stops
-            working the next time the app can reach the license service. Revocation does not
-            delete your local data, and you may contact us to dispute a revocation or restore a
-            license.
+            The app may periodically report the license key itself, a random device identifier, and
+            the platform, app version, check-in timestamps, and profile email address (if one is set
+            in the app) to our license service over HTTPS so we can validate the license, detect
+            unauthorized sharing, and enforce these Terms. Our service stores a SHA-256 fingerprint
+            of the license key rather than the raw key. This license check does not upload your key
+            records or workspace data; key records leave your device only if you enable an optional
+            connected feature such as Cloud Backup (encrypted before upload) or cloud team sync
+            (which sends property records, key records, custody transactions, and device metadata
+            to our license service), as described in our Privacy Policy. A suspended or revoked
+            license stops working the next time the app can reach the license service. Revocation
+            does not delete your local data, and you may contact us to dispute a revocation or
+            restore a license.
           </p>
           <p class="mt-2">
             Authorized owners, regional managers, and property managers may send one-time team

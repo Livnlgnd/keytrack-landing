@@ -18,7 +18,7 @@
     <meta property="og:title" content="KeyAudit Pro — Physical Key Auditing for Property Managers" />
     <meta
       property="og:description"
-      content="Audit 500 keys in 10 minutes. Offline-first physical key auditing, QR tag printing, and vendor key-checkout tracking for property managers."
+      content="Offline-first physical key auditing, QR tag printing, and vendor key-checkout tracking for property managers and dealerships."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://keyauditpro.com/" />
@@ -75,7 +75,12 @@
               {
                 "@type": "Question",
                 "name": "Does KeyAudit Pro work offline?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. The core key tracking and custody workflow runs on the local device, so you can scan, check out, and audit keys without an internet connection. The app does periodically contact the license service over HTTPS to validate the license (license fingerprint, random device ID, platform, app version, and timestamps); that check does not upload your key records. Optional add-ons cover encrypted cloud backup and local-network LAN sync." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. The core key tracking and custody workflow runs on the local device, so you can scan, check out, and audit keys without an internet connection. The app does periodically contact the license service over HTTPS to validate the license; it sends the license key (stored by our service as a SHA-256 fingerprint rather than the raw key), a random device identifier, platform, app version, check-in timestamps, and the profile email if one is set in the app. That check does not upload your key records. Key records leave your device only if you enable optional cloud features: encrypted Cloud Backup, or cloud team sync (which sends property records, key records, custody transactions, and device metadata to our license service)." }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my key data uploaded anywhere?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Not by default. KeyAudit Pro stores your key inventory and audit history locally on your device. If you enable Cloud Backup, the app encrypts the backup locally with AES-256-GCM before uploading ciphertext. If you enable cloud team sync, participating terminals send property records, key records, custody transactions, and device metadata to our license service so authorized owners and regional or property managers can view them. We do not upload PIN hashes or local login credentials." }
               },
               {
                 "@type": "Question",
@@ -101,6 +106,11 @@
                 "@type": "Question",
                 "name": "Do I keep my trial data?",
                 "acceptedAnswer": { "@type": "Answer", "text": "Trial data is stored on your device. If you purchase a license and continue using the same local workspace, your trial records remain there, but we do not guarantee trial data is preserved indefinitely. Export a backup before the trial ends if you need a guaranteed copy." }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you use cookies and tracking?",
+                "acceptedAnswer": { "@type": "Answer", "text": "We use the Google tag for ads measurement and remarketing only after you accept it in the cookie banner. If you decline, choose Do Not Sell or Share My Personal Information, or send a Global Privacy Control signal, the Google tag is not loaded. You can change your choice any time using the Cookie settings button on the Privacy Policy page." }
               },
               {
                 "@type": "Question",
@@ -299,6 +309,9 @@
       .preview-title span { display: block; font-size: 0.62rem; color: var(--muted-2); font-weight: 600; }
       .preview-live { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--emerald-dark); background: var(--emerald-soft); border: 1px solid var(--emerald-line); border-radius: 999px; padding: 0.28rem 0.55rem; white-space: nowrap; }
       .preview-live .dot { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--emerald); }
+      .preview-caption { margin: 0.9rem auto 0; max-width: 34rem; text-align: center; font-size: 0.72rem; line-height: 1.5; color: var(--muted-2); }
+      .hero-disclaimer { margin-top: 0.9rem; max-width: 40rem; font-size: 0.72rem; line-height: 1.55; color: var(--muted-2); }
+      .hero-disclaimer a { color: var(--emerald-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
       .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
       .stat-card { background: #fff; border: 1px solid #e8eef4; border-radius: 0.9rem; padding: 0.6rem 0.65rem; min-width: 0; }
       .stat-label { font-size: 0.52rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); }
@@ -535,11 +548,13 @@
         <div class="container hero-grid">
           <div>
             <div class="hero-kicker"><span class="dot"></span> Local-first physical key audit</div>
-            <h1 id="hero-heading">Audit 500 Keys in 10 Minutes. <span class="accent">Never Lose a Vendor Key Again.</span></h1>
+            <h1 id="hero-heading">Know Who Has Every Key. <span class="accent">Close the Loop on Vendor Keys.</span></h1>
             <p class="hero-sub">
               Offline-first physical key auditing, QR tag printing, and vendor key-checkout tracking for
               residential and multifamily property managers and dealerships. One-time core license with
               no required monthly fees; optional Cloud Backup and LAN Sync add-ons are available.
+              Key records stay on your device by default and are sent to our license service only when
+              you enable optional cloud features such as encrypted Cloud Backup or cloud team sync.
             </p>
 
             <div class="hero-ctas">
@@ -547,6 +562,7 @@
               <button type="button" class="btn btn-outline" data-open-modal="walkthrough">Book a 10-Min Walkthrough</button>
             </div>
             <p class="hero-cta-note">Free 14-day trial: up to 50 apartment units or 5 dealership vehicles · No credit card required</p>
+            <p class="hero-disclaimer">KeyAudit Pro is an audit tool, not a guarantee. It records key custody and flags overdue keys, but does not warrant that it will prevent key loss, theft, unauthorized access, or data loss. See the <a href="terms.html">Terms of Service</a>.</p>
 
             <div class="hero-trust" aria-label="KeyAudit Pro highlights">
               <span class="trust-badge">
@@ -665,6 +681,7 @@
                 </div>
               </div>
             </div>
+            <p class="preview-caption">Sample dashboard with fictional data — “Riverbend Apartments” and its keys, staff, and vendors are illustrative examples.</p>
           </div>
         </div>
       </section>
@@ -789,7 +806,7 @@
                   </tr>
                   <tr>
                     <th scope="row">Offline-first</th>
-                    <td class="kap">Offline-first desktop + iOS; key records stay on your device; periodic online license check (no key records sent)</td>
+                    <td class="kap">Offline-first desktop + iOS; key records stay on your device by default. With optional cloud team sync enabled, property records, key records, custody transactions, and device metadata are sent to our license service.</td>
                     <td>Depends on cabinet power, network, and vendor software</td>
                     <td>Works offline — with zero search or alerts</td>
                   </tr>
@@ -893,7 +910,7 @@
               <li><strong>One-time core license.</strong> The core license is a one-time purchase. “Perpetual” means your license key does not expire or require renewal. It remains subject to the <a href="terms.html">Terms of Service</a>, including suspension or revocation for fraud, chargeback abuse, unauthorized sharing, or material violations.</li>
               <li><strong>Optional recurring add-ons.</strong> Cloud Backup ($20/month or $200/year) and LAN Sync ($15/month or $150/year) are optional subscriptions that renew monthly or yearly until canceled. They are not required to use the desktop app.</li>
               <li><strong>Refunds.</strong> One-time licenses and subscriptions are non-refundable except where required by law, and we do not offer a money-back refund window. Evaluate KeyAudit Pro with the 14-day free trial before purchasing. If you believe you were charged in error or were charged after canceling, email <a href="mailto:billing@keyauditpro.com">billing@keyauditpro.com</a> and we will correct verified billing errors.</li>
-              <li><strong>License check-ins.</strong> The app works offline-first, but it periodically contacts our license service over HTTPS to validate the license (license fingerprint, random device ID, platform, app version, and timestamps). This check does not upload your key records or workspace data; see the <a href="privacy.html">Privacy Policy</a>.</li>
+              <li><strong>License check-ins.</strong> The app works offline-first, but it periodically contacts our license service over HTTPS to validate the license. It sends the license key itself (our service stores a SHA-256 fingerprint rather than the raw key), a random device identifier, platform, app version, check-in timestamps, and the profile email if one is set in the app. This check does not upload your key records or workspace data. Key records leave your device only when you enable optional connected features: encrypted <a href="add-ons.html">Cloud Backup</a>, or <a href="security.html">cloud team sync</a> — which sends property records, key records, custody transactions, and device metadata to our license service so authorized owners and managers can view them. See the <a href="privacy.html">Privacy Policy</a>.</li>
               <li><strong>Trial data.</strong> Trial data is stored on your device. If you buy a license and continue in the same local workspace, your records remain there, but do not rely on a trial as your only record — export a backup before the trial ends.</li>
               <li><strong>Prices &amp; updates.</strong> Prices shown at checkout apply to that purchase and may change for future purchases or renewal periods. Updates may be installed automatically unless you disable automatic updates, and may change features or requirements; we do not charge a new license fee for updates to a one-time license you already purchased.</li>
             </ul>
@@ -955,7 +972,15 @@
             </article>
             <article class="faq-item">
               <h3>Does KeyAudit Pro work offline?</h3>
-              <p>Yes. The core key tracking and custody workflow runs on the local device, so you can scan, check out, and audit keys without an internet connection. The app does periodically contact the license service over HTTPS to validate the license (license fingerprint, random device ID, platform, app version, and timestamps); that check does not upload your key records. Optional add-ons cover encrypted cloud backup and local-network LAN sync.</p>
+              <p>Yes. The core key tracking and custody workflow runs on the local device, so you can scan, check out, and audit keys without an internet connection. The app does periodically contact the license service over HTTPS to validate the license; it sends the license key (stored by our service as a SHA-256 fingerprint rather than the raw key), a random device identifier, platform, app version, check-in timestamps, and the profile email if one is set in the app. That check does not upload your key records. Key records leave your device only if you enable optional cloud features: encrypted <a href="add-ons.html">Cloud Backup</a>, or cloud team sync (which sends property records, key records, custody transactions, and device metadata to our license service).</p>
+            </article>
+            <article class="faq-item">
+              <h3>Is my key data uploaded anywhere?</h3>
+              <p>Not by default. KeyAudit Pro stores your key inventory and audit history locally on your device. If you enable <a href="add-ons.html">Cloud Backup</a>, the app encrypts the backup locally with AES-256-GCM before uploading ciphertext. If you enable cloud team sync, participating terminals send property records, key records, custody transactions, and device metadata to our license service so authorized owners and regional or property managers can view them. We do not upload PIN hashes or local login credentials. See the <a href="privacy.html">Privacy Policy</a>.</p>
+            </article>
+            <article class="faq-item">
+              <h3>How do you use cookies and tracking?</h3>
+              <p>We use the Google tag for ads measurement and remarketing only after you accept it in the cookie banner. If you decline, choose “Do Not Sell or Share My Personal Information,” or send a Global Privacy Control signal, the Google tag is not loaded. You can change your choice any time using the Cookie settings button on the <a href="privacy.html">Privacy Policy</a> page.</p>
             </article>
             <article class="faq-item">
               <h3>Is it for property management companies or car dealerships?</h3>
