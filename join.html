@@ -138,7 +138,10 @@
       if (isIos) {
         downloadApp.href = 'https://apps.apple.com/us/app/keyaudit-pro/id6829339296';
         downloadApp.textContent = 'Download on the App Store';
-      } else if (/Android|Mobile/i.test(userAgent)) {
+      } else if (/Android/i.test(userAgent)) {
+        downloadApp.href = 'https://play.google.com/store/apps/details?id=com.keyauditpro.mobile';
+        downloadApp.textContent = 'Get it on Google Play';
+      } else if (/Mobile/i.test(userAgent)) {
         downloadApp.href = '/app/';
         downloadApp.textContent = 'Open the phone app';
       } else if (/Macintosh|Mac OS X/i.test(userAgent)) {
