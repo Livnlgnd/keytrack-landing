@@ -1,0 +1,4 @@
+Building,Unit / Area,Key Label,Tag Code,Key Type,Hook #,Status,Current Holder,Holder Type,Purpose / Work Order,Checked Out At,Due Back At,Returned At,Notes
+EXAMPLE - Bldg A,Unit 101,Unit 101 Front Door,A-101,Unit,A-24,Checked out,Jordan Lee,Vendor,Lock replacement - WO 4821,2026-01-15 09:15,2026-01-15 11:15,,Due-back timer set to 2 hours
+EXAMPLE - Bldg A,Unit 103,Unit 103 Front Door,A-103,Unit,A-26,In locker,,,,,,,Overdue flagged on 2026-01-14 - resolved
+EXAMPLE - Bldg A,Main Office,Master - Building A,A-MASTER,Master,A-01,In locker,,,,,,,Manager approval required for checkout

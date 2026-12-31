@@ -477,6 +477,9 @@
       .lead-form .btn { flex: none; padding: 0.75rem 0.95rem; font-size: 0.8rem; }
       .lead-note { font-size: 0.68rem; color: var(--muted-2); }
       .lead-success { font-size: 0.8rem; font-weight: 700; color: var(--emerald-dark); }
+      .lead-success.is-error { color: #be123c; }
+      .lead-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      .lead-form .btn:disabled { opacity: 0.7; cursor: wait; }
 
       /* Footer */
       .site-footer { border-top: 1px solid var(--line); background: #fff; }
@@ -1039,6 +1042,10 @@
                 <input type="email" name="email" id="lead-email" placeholder="you@company.com" required aria-label="Work email" />
                 <button type="submit" class="btn btn-primary">Send me the checklist</button>
               </div>
+              <div class="lead-hp" aria-hidden="true">
+                <label for="lead-company">Company</label>
+                <input type="text" name="company" id="lead-company" tabindex="-1" autocomplete="off" />
+              </div>
               <p class="lead-note">No spam. We only use your email to send the checklist and occasional KeyAudit Pro updates.</p>
               <p class="lead-success" id="lead-success" hidden></p>
             </form>
@@ -1339,17 +1346,60 @@
       // Lead-capture checklist form
       const leadForm = document.getElementById('lead-form');
       const leadSuccess = document.getElementById('lead-success');
-      leadForm?.addEventListener('submit', (event) => {
+      leadForm?.addEventListener('submit', async (event) => {
         event.preventDefault();
         const input = document.getElementById('lead-email');
-        if (!input?.checkValidity()) {
+        const button = leadForm.querySelector('button[type="submit"]');
+        if (!input || !input.checkValidity() || !input.value.trim()) {
           input?.focus();
+          input?.reportValidity?.();
           return;
         }
-        openMailto('Send me the Property Management Key Control SOP & Audit Checklist', 'Please send the free Property Management Key Control SOP & Audit Checklist (PDF/CSV template) to: ' + input.value.trim());
+        const email = input.value.trim();
+        const original = button ? button.textContent : '';
         if (leadSuccess) {
-          leadSuccess.textContent = 'Check your email app to send the request — we will send the PDF and CSV template to ' + input.value.trim() + '.';
-          leadSuccess.hidden = false;
+          leadSuccess.hidden = true;
+          leadSuccess.textContent = '';
+          leadSuccess.classList.remove('is-error');
+        }
+        if (button) {
+          button.disabled = true;
+          button.textContent = 'Sending…';
+        }
+        try {
+          const response = await fetch('https://keyaudit-careers.joshua-c77.workers.dev/api/checklist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              email,
+              company: String(document.getElementById('lead-company')?.value || ''),
+            }),
+          });
+          let result = {};
+          try {
+            result = await response.json();
+          } catch {
+            result = {};
+          }
+          if (!response.ok) {
+            throw new Error(result.error || "We couldn't send the checklist email. Please try again in a moment.");
+          }
+          if (leadSuccess) {
+            leadSuccess.textContent = 'Check your inbox — we sent the PDF and CSV template to ' + email + '. It should arrive within a minute or two. If you do not see it, check spam or email support@keyauditpro.com.';
+            leadSuccess.hidden = false;
+          }
+          leadForm.reset();
+        } catch (err) {
+          if (leadSuccess) {
+            leadSuccess.textContent = (err && err.message ? err.message : "We couldn't send the checklist email. Please try again in a moment.") + ' You can also email support@keyauditpro.com.';
+            leadSuccess.classList.add('is-error');
+            leadSuccess.hidden = false;
+          }
+        } finally {
+          if (button) {
+            button.disabled = false;
+            button.textContent = original;
+          }
         }
       });
     </script>
